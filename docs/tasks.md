@@ -40,7 +40,7 @@
 | OpenAPI 校验 | `npm run check:openapi` | 通过：2 个路径与代码一致 |
 | 端到端测试 | `npm run e2e -- --retries=0` | 2 例通过（主链路 29.8s、语言切换 2.3s） |
 | 分享卡视觉 | Playwright 实际导出 PNG | 通过：雷达 / 三轴条 / 页脚无重叠、无占位符 |
-| 云端 CI | GitHub Actions（本轮提交触发） | 结果以 Actions run 状态为准（上轮 run 63 success） |
+| 云端 CI | GitHub Actions run 46286448118（`874db06`） | success（lint / type-check / 单测 / 覆盖率 / 构建 / 文档 / OpenAPI / E2E 全绿） |
 
 > 环境限制（非仓库缺陷，不计为待办）：本机 `npm audit` 因 npmmirror 镜像未实现 `/-/npm/v1/security/audits/*` 端点而无法复跑，生产依赖 critical 审计以 CI 为准；本机 E2E 首次运行需补齐 Playwright 1.65 的 `chromium_headless_shell-1255`（已补齐），冷启动首次点击可能被吞，重跑通过（见 `tasks-done.md` §11.5）。
 
@@ -55,4 +55,5 @@
 | 2026-11-27 14:59 | 用户决策更新：O-01 迁移 Next 16；O-03 首页 CTA 先进入 `/guide`；O-09 规范域名改为 `chroma.appti.cn` 并增加旧域名重定向；同步调整优先级、状态与计划时间 |
 | 2026-11-27 | 本轮推进完成并归档：O-02 / V-01 / V-02 / V-07 / O-06 / O-07 / O-08 移入 `./tasks-done.md` §八；O-03 覆盖率门禁已达标，并发现首页 CTA 路由断言不一致；O-05 与 O-09~O-11 / V-05 保留待办或阻塞标注 |
 | 2026-11-26 | 系统性文档标准化：新增 FEATURES / USER-GUIDE / FAQ / TROUBLESHOOTING / openapi.yaml；任务文档由 `TASKS.md` 迁移为 `tasks.md` 并改为唯一任务单；登记 O-01 ~ O-11 与 V-01 ~ V-07；在 SPEC §8.3 固化任务单一来源硬约束 |
+
 

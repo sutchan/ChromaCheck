@@ -345,4 +345,5 @@
 - `npm run lint` / `type-check` / `build`（29 路由）/ `check:docs` / `check:openapi` 全绿；`npm test` 17 文件 **128 例**（新增 6 例）全通过；覆盖率 lines 84.21% / branches 84.76% / functions 86.45%；`npm run e2e -- --retries=0` 2/2 通过（主链路 29.8s、语言切换 2.3s）。
 - 分享卡用临时 Playwright 脚本构造 localStorage 结果、访问 `/result/smoke-share` 实际导出 PNG 复核：雷达、三轴条、页脚无重叠，占位符已消除。注意 dev server 需用 `localhost` 访问，`127.0.0.1` 会被 Next 跨源策略拦截导致客户端不 hydrate。
 - 版本按 SPEC §8.2 取 **1.18.0**（minor：新增语义 id 与修复，无破坏性），同步 `VERSION` / `package.json` / `package-lock.json` / CHANGELOG 新节 / README 徽章 / 14 份文档版本位；仅修改过的源码文件头注释 bump。
+- 提交 `874db06 fix: 修复判读与存储校验并补齐语义化 id（v1.18.0）`（46 文件，+466 / −239），已推送 `origin/main`（`335e422..874db06`）；GitHub Actions `CI` run 46286448118 结论 **success**；`release` job 未触发，未新增 tag / Release。
 
