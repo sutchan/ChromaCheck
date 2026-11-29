@@ -1,5 +1,5 @@
 // components/result/ReportActions.tsx — 结果导出 / 分享
-// chromacheck v1.17.8
+// chromacheck v1.18.0
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -34,6 +34,7 @@ export function ReportActions({ result, plain = false }: { result: TestResult; p
       funMode: !plain && settings.funMode,
       type: result.type,
       overall: result.overall,
+      testMode: result.testMode,
       lang,
     });
     exportShareCard(c);
@@ -85,26 +86,26 @@ export function ReportActions({ result, plain = false }: { result: TestResult; p
   return (
     <div className="stack no-print" style={{ gap: 'var(--s-3)' }}>
       <div className="row" style={{ gap: 'var(--s-3)', flexWrap: 'wrap' }}>
-        <button type="button" className="btn btn-primary" onClick={exportPng}>
+        <button type="button" id="export-png-btn" className="btn btn-primary" onClick={exportPng}>
           <Icon name="download" size={18} /> {t('report.png')}
         </button>
-        <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
+        <button type="button" id="print-pdf-btn" className="btn btn-ghost" onClick={() => window.print()}>
           <Icon name="share" size={18} /> {t('report.pdf')}
         </button>
-        <button type="button" className="btn btn-ghost" onClick={copyText}>
+        <button type="button" id="copy-report-btn" className="btn btn-ghost" onClick={copyText}>
           <Icon name="info" size={18} /> {copied ? t('report.copied') : t('report.copy')}
         </button>
         {result.ishihara && !plain ? (
-          <button type="button" id="shareCardBtn" className="btn btn-ghost" onClick={exportShareCardPng}>
+          <button type="button" id="share-card-btn" className="btn btn-ghost" onClick={exportShareCardPng}>
             <Icon name="share" size={18} /> {t('report.shareCard')}
           </button>
         ) : null}
       </div>
       <div className="row" style={{ gap: 'var(--s-3)', flexWrap: 'wrap' }}>
-        <Link href="/test" className="btn btn-ghost">
+        <Link href="/test" id="retest-link" className="btn btn-ghost">
           <Icon name="reset" size={18} /> {t('report.retest')}
         </Link>
-        <Link href="/history" className="btn btn-ghost">
+        <Link href="/history" id="view-history-link" className="btn btn-ghost">
           <Icon name="history" size={18} /> {t('report.viewHistory')}
         </Link>
       </div>

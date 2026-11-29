@@ -1,7 +1,40 @@
 # 变更日志
 
 本文件记录 ChromaCheck 的版本变更，遵循 [Keep a Changelog](https://keepachangelog.com/) 规范。
-版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.17.8`）。
+版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.18.0`）。
+
+## [1.18.0] - 2026-11-30
+
+### 修复（全库代码审查与鲁棒性）
+
+- 数据：新增 `lib/result-validation.ts`，本地读取与 JSON 导入共用 TestResult 完整结构白名单（id / schema / createdAt 可解析 / overall / severity / confidence / durationMs / answers 元素等）；缺字段或非法枚举的记录在进入列表与详情渲染前被过滤，避免 `answers.map` / `dimensions.xxx` 触发 TypeError。
+- 设置：`loadSettings()` 改为逐字段白名单（theme 仅 light/dark、cvdSafe/funMode 仅布尔），localStorage 被改写时不再把非法主题写入 DOM。
+- 档案：`listProfiles()` 过滤 null 与缺字段元素，单个脏条目不再导致整份档案回退默认；id 生成优先 `crypto.randomUUID`。
+- 判读：维度参考分只按已作答题目统计（`answeredWrong / answered`），与错误率、severity 口径统一；20 题只答 10 题且全对时维度为 0，不再虚高到 65。
+- 路径追踪 / 进阶联合：轴命中改为按 `questionId` 配对题库，题目顺序与结果顺序不一致时不再串题误判类型。
+- 路径追踪 / 色相排列：移除无效的断点恢复（进度只存 startedAt、不存轨迹与已完成题），避免重做全部题目却沿用上次开始时间导致 duration 虚高；只有石原氏保留断点续测。
+- 分享卡：雷达与三轴数值条改为固定底部锚点并限制描述行数（最多 4 行、超出省略），修复长文案时数值条压住页脚的问题；数值条宽度对越界维度值做上下界钳制。原型 `prototype/assets/js/sharecard.js` 同步同一布局。
+- 分享卡脚注：`canvas.stability` 模板的 `{m}`（测试模式）此前未传值，导出图出现字面占位符，现按 `testMode` 填充；顶部点阵母题移至右上角，不再遮挡品牌行。
+- 进度条：`total = 0` 时不再产出 `NaN%` 宽度。
+
+### 性能
+
+- 点阵图：新增遮罩（mask）与点阵（dots）模块级缓存，切换色觉模拟视角时复用同一批 1600 点与离屏遮罩，避免每次重建与 1.8MB `getImageData`。
+
+### 语义化 id
+
+- 首页色觉模拟容器 `cvd-simulator` / 选项组 `cvd-options` / 单个选项按钮；数字键盘 `numpad`、`numpad-key-*`、`numpad-clear`、`numpad-back`；进度条 `test-progress` / `test-progress-bar`。
+- 结果页操作按钮补 `export-png-btn` / `print-pdf-btn` / `copy-report-btn`，原 camelCase `shareCardBtn` 改为 kebab-case `share-card-btn`；重测 / 历史链接补 `retest-link` / `view-history-link`。
+- 原型 `routeSel` 改为 `route-select`，与 SPEC §8.1 的 kebab-case 约定一致。
+
+### 安全
+
+- 页脚 GitHub 外链 `rel` 由 `noreferrer` 补全为 `noopener noreferrer`。
+
+### 测试与文档
+
+- 新增 6 例回归测试（脏设置 / 缺字段结果 / 脏档案数组 / 维度口径 / 路径题序错位 / 导入缺字段），测试基线 17 文件 128 例。
+- 版本单一来源同步 `1.18.0`；README 状态段、14 处文档版本展示位同步。
 
 ## [1.17.8] - 2026-11-27
 

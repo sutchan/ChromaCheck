@@ -1,5 +1,5 @@
 // lib/sharecard-canvas.ts — 分享卡 Canvas 绘制原语（零依赖，移植自 prototype/sharecard.js）
-// chromacheck v1.9.0
+// chromacheck v1.18.0
 import type { Overall } from './types';
 import { t, type DictKey, type Lang } from './i18n';
 
@@ -25,7 +25,15 @@ export function verdict(overall: Overall, lang: Lang = 'zh'): [string, string] {
   return [VERDICT_COLOR[overall], t(lang, VERDICT_KEY[overall])];
 }
 
-export function wrapText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxW: number, lh: number): number {
+export function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxW: number,
+  lh: number,
+  maxLines = Number.POSITIVE_INFINITY,
+): number {
   let line = '';
   const lines: string[] = [];
   for (const ch of text) {
@@ -35,6 +43,11 @@ export function wrapText(ctx: CanvasRenderingContext2D, text: string, x: number,
     } else line += ch;
   }
   if (line) lines.push(line);
+  // 超出行数上限时截断并加省略号，避免长文案把雷达 / 数值条挤出画布
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/…$/, '') + '…';
+  }
   lines.forEach((ln, k) => ctx.fillText(ln, x, y + k * lh));
   return y + lines.length * lh;
 }

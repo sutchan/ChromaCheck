@@ -1,6 +1,6 @@
 // lib/sharecard.ts — 色觉人格分享卡：Canvas 手绘 + PNG 导出（零依赖，移植自 prototype/sharecard.js）
-// chromacheck v1.9.0
-import type { AnswerRecord, IshiharaResult, Overall } from './types';
+// chromacheck v1.18.0
+import type { AnswerRecord, IshiharaResult, Overall, TestMode } from './types';
 import { getQuestion } from './questions';
 import { uiText } from './scoring';
 import { funTitle, loc } from './fun';
@@ -58,12 +58,14 @@ export interface ShareCardInput {
   /** 结果类型 / 综合判定（取称号用） */
   type: IshiharaResult['type'];
   overall: Overall;
+  /** 测试模式（页脚展示） */
+  testMode: TestMode;
   /** 展示语言 */
   lang: Lang;
 }
 
 export function drawShareCard(canvas: HTMLCanvasElement, input: ShareCardInput): void {
-  const { ish, radarValues, radarLabels, dateText, funMode, type, overall, lang } = input;
+  const { ish, radarValues, radarLabels, dateText, funMode, type, overall, testMode, lang } = input;
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
@@ -78,10 +80,10 @@ export function drawShareCard(canvas: HTMLCanvasElement, input: ShareCardInput):
   bg.addColorStop(1, '#1c2530');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 7; i++) {
-    for (let j = 0; j < 4; j++) {
+  for (let i = 0; i < 6; i++) {
+    for (let j = 0; j < 3; j++) {
       ctx.beginPath();
-      ctx.arc(52 + i * 32, 40 + j * 26, 3.2, 0, Math.PI * 2);
+      ctx.arc(W - 52 - i * 32, 44 + j * 24, 3.2, 0, Math.PI * 2);
       ctx.fillStyle = i < 3 ? 'rgba(142,133,255,0.5)' : 'rgba(255,255,255,0.10)';
       ctx.fill();
     }
@@ -112,35 +114,36 @@ export function drawShareCard(canvas: HTMLCanvasElement, input: ShareCardInput):
     ctx.fillText(`「${loc(title.name, lang)}」`, 52, y);
     ctx.fillStyle = 'rgba(255,255,255,0.62)';
     ctx.font = '15px "PingFang SC", "Microsoft YaHei", sans-serif';
-    y = wrapText(ctx, loc(title.desc, lang), 52, y + 30, W - 104, 24) + 6;
+    y = wrapText(ctx, loc(title.desc, lang), 52, y + 30, W - 104, 24, 4) + 6;
   } else {
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
     ctx.font = '15px "PingFang SC", "Microsoft YaHei", sans-serif';
-    y = wrapText(ctx, t(lang, 'canvas.neutral'), 52, y, W - 104, 24) + 6;
+    y = wrapText(ctx, t(lang, 'canvas.neutral'), 52, y, W - 104, 24, 4) + 6;
   }
 
-  // 雷达
+  // 雷达：圆心与半径设上限，长文案不再把图形压到页脚
   ctx.fillStyle = 'rgba(255,255,255,0.55)';
   ctx.font = '600 14px "IBM Plex Mono", monospace';
-  ctx.fillText(t(lang, 'share.profileTitle'), 52, y + 34);
-  drawRadar(ctx, radarValues, radarLabels, W / 2, y + 250, 150, color);
+  ctx.fillText(t(lang, 'share.profileTitle'), 52, Math.min(470, y + 34));
+  drawRadar(ctx, radarValues, radarLabels, W / 2, Math.min(600, y + 250), 125, color);
 
-  // 三轴数值条
+  // 三轴数值条：固定底部锚点，三行落在页脚线（H-96）之上
   const dims: [string, number][] = [
     [t(lang, 'analysis.axisProtan'), ish.dimensions.protan],
     [t(lang, 'analysis.axisDeutan'), ish.dimensions.deutan],
     [t(lang, 'analysis.axisTritan'), ish.dimensions.tritan],
   ];
-  const by = y + 470;
+  const by = 760;
   dims.forEach((d, k) => {
-    const dy = by + k * 40;
+    const dy = by + k * 36;
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     ctx.font = '15px "PingFang SC", sans-serif';
     ctx.fillText(d[0], 52, dy + 14);
     ctx.fillStyle = 'rgba(255,255,255,0.12)';
     ctx.fillRect(120, dy, W - 224, 10);
     ctx.fillStyle = color;
-    ctx.fillRect(120, dy, ((W - 224) * Math.min(100, d[1])) / 100, 10);
+    const ratio = Math.max(0, Math.min(100, d[1])) / 100;
+    ctx.fillRect(120, dy, (W - 224) * ratio, 10);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.font = '600 14px "IBM Plex Mono", monospace';
     ctx.fillText(String(d[1]), W - 84, dy + 12);
@@ -155,7 +158,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, input: ShareCardInput):
   ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,0.6)';
   ctx.font = '14px "PingFang SC", sans-serif';
-  ctx.fillText(t(lang, 'canvas.stability', { p: ish.confidence }) + ' · ' + dateText, 52, H - 62);
+  ctx.fillText(t(lang, 'canvas.stability', { p: ish.confidence, m: uiText.mode(testMode, lang) }) + ' · ' + dateText, 52, H - 62);
   ctx.fillStyle = 'rgba(255,255,255,0.38)';
   ctx.font = '12px "PingFang SC", sans-serif';
   ctx.fillText(t(lang, 'canvas.disclaimer'), 52, H - 38);

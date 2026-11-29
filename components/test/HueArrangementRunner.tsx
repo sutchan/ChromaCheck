@@ -1,13 +1,13 @@
 // components/test/HueArrangementRunner.tsx — 色相排列检测流程编排
-// chromacheck v1.9.0
+// chromacheck v1.18.0
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { HueArrangementResult, TestMode } from '@/lib/types';
 import { getHueQuestions } from '@/lib/questions/hue-arrangement';
 import { computeHueResult, scoreHueQuestion } from '@/lib/hue-scoring';
-import { saveResult, saveProgress, loadProgress, clearProgress } from '@/lib/storage';
+import { saveResult, clearProgress } from '@/lib/storage';
 import { detectDevice } from '@/lib/format';
 import { HueArrangementGrid } from './HueArrangementGrid';
 import { Callout } from '@/components/common/Callout';
@@ -20,14 +20,6 @@ export function HueArrangementRunner({ mode }: { mode: TestMode }) {
   const [submitted, setSubmitted] = useState(false);
   // eslint-disable-next-line react-hooks/purity -- useRef 初始时间戳仅作计时基准
   const startedAtRef = useRef<number>(Date.now());
-
-  useEffect(() => {
-    const p = loadProgress();
-    if (p && p.mode === mode) {
-      startedAtRef.current = p.startedAt ?? Date.now();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   function onSubmit(order: number[]) {
     if (submitted) return;

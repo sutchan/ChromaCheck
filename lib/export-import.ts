@@ -1,9 +1,10 @@
 // lib/export-import.ts — 历史导出 / 导入（本地优先，JSON 包），含冲突合并与汇总 CSV
-// chromacheck v1.17.8
+// chromacheck v1.18.0
 import type { TestResult } from './types';
 import type { Profile } from './profile';
 import { listProfiles, saveAllProfiles, getDefaultProfile } from './profile';
 import { listResults, saveAllResults } from './storage';
+import { byCreatedAtDesc, hasUnsafeKeys, isPlainRecord, isTestResult } from './result-validation';
 import { uiText } from './scoring';
 import { t, type Lang } from './i18n';
 
@@ -53,17 +54,8 @@ export interface ImportResult {
 
 /**
  * 导入包逐字段白名单校验：只接受结构合法的档案 / 结果，阻断 null 元素与原型污染键。
- * 导入内容直接进入 localStorage 并参与渲染，宽松校验会导致合并阶段 TypeError 与原型污染。
+ * 结果结构复用 result-validation，与 localStorage 读取路径保持同一口径。
  */
-function isPlainRecord(x: unknown): x is Record<string, unknown> {
-  return typeof x === 'object' && x !== null && !Array.isArray(x) && Object.getPrototypeOf(x) === Object.prototype;
-}
-
-function hasUnsafeKeys(x: unknown): boolean {
-  if (!isPlainRecord(x)) return true;
-  return Object.keys(x).some((k) => k === '__proto__' || k === 'constructor' || k === 'prototype');
-}
-
 function validProfile(p: unknown): boolean {
   return (
     isPlainRecord(p) &&
@@ -72,20 +64,6 @@ function validProfile(p: unknown): boolean {
     typeof p.avatar === 'string' &&
     typeof p.createdAt === 'string' &&
     !hasUnsafeKeys(p)
-  );
-}
-
-const VALID_OVERALLS = new Set(['normal', 'inconclusive', 'suspected_deficiency', 'suspected_blindness']);
-
-function validResult(r: unknown): boolean {
-  if (!isPlainRecord(r) || hasUnsafeKeys(r)) return false;
-  return (
-    typeof r.id === 'string' && r.id.length > 0 &&
-    typeof r.createdAt === 'string' &&
-    typeof r.overall === 'string' && VALID_OVERALLS.has(r.overall) &&
-    typeof r.testMode === 'string' &&
-    typeof r.confidence === 'number' && Number.isFinite(r.confidence) &&
-    Array.isArray(r.answers)
   );
 }
 
@@ -99,7 +77,7 @@ export function parseImport(text: string, lang: Lang = 'zh'): ImportResult {
       !Array.isArray(data.profiles) ||
       !Array.isArray(data.results) ||
       !data.profiles.every(validProfile) ||
-      !data.results.every(validResult)
+      !data.results.every(isTestResult)
     ) {
       return { ok: false, error: t(lang, 'history.errBadFormat') };
     }
@@ -176,7 +154,7 @@ export function buildSummaryCsv(lang: Lang = 'zh'): string {
   for (const p of profiles) {
     const rs = results
       .filter((r) => (r.profileId ?? getDefaultProfile().id) === p.id)
-      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+      .sort(byCreatedAtDesc);
     const latest = rs[0];
     if (!latest) continue;
     rows.push([
@@ -191,7 +169,7 @@ export function buildSummaryCsv(lang: Lang = 'zh'): string {
     ]);
   }
   const lines = [header, ...rows].map((row) => row.map(csvCell).join(','));
-  return '﻿' + lines.join('\n'); // BOM 确保 Excel 正确识别 UTF-8
+  return '\uFEFF' + lines.join('\n'); // BOM 确保 Excel 正确识别 UTF-8
 }
 
 export function downloadSummaryCsv(filename?: string, lang: Lang = 'zh'): void {

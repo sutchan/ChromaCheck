@@ -6,14 +6,18 @@ window.CC = window.CC || {};
 
   var W = 720, H = 960;
 
-  /* 文本自动换行 */
-  function wrapText(ctx, text, x, y, maxW, lh) {
+  /* 文本自动换行（超出行数上限截断加省略号，避免长文案挤压下方图形） */
+  function wrapText(ctx, text, x, y, maxW, lh, maxLines) {
     var line = '', lines = [];
     for (var i = 0; i < text.length; i++) {
       if (ctx.measureText(line + text[i]).width > maxW) { lines.push(line); line = text[i]; }
       else line += text[i];
     }
     if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines) {
+      lines.length = maxLines;
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/…$/, '') + '…';
+    }
     lines.forEach(function (ln, k) { ctx.fillText(ln, x, y + k * lh); });
     return y + lines.length * lh;
   }
@@ -94,10 +98,10 @@ window.CC = window.CC || {};
     bg.addColorStop(1, '#1c2530');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
-    for (var i = 0; i < 7; i++) {
-      for (var j = 0; j < 4; j++) {
+    for (var i = 0; i < 6; i++) {
+      for (var j = 0; j < 3; j++) {
         ctx.beginPath();
-        ctx.arc(52 + i * 32, 40 + j * 26, 3.2, 0, Math.PI * 2);
+        ctx.arc(W - 52 - i * 32, 44 + j * 24, 3.2, 0, Math.PI * 2);
         ctx.fillStyle = i < 3 ? 'rgba(142,133,255,0.5)' : 'rgba(255,255,255,0.10)';
         ctx.fill();
       }
@@ -129,31 +133,32 @@ window.CC = window.CC || {};
       ctx.fillText('「' + title.name + '」', 52, y);
       ctx.fillStyle = 'rgba(255,255,255,0.62)';
       ctx.font = '15px "PingFang SC", "Microsoft YaHei", sans-serif';
-      y = wrapText(ctx, title.desc, 52, y + 30, W - 104, 24) + 6;
+      y = wrapText(ctx, title.desc, 52, y + 30, W - 104, 24, 4) + 6;
     } else {
       ctx.fillStyle = 'rgba(255,255,255,0.5)';
       ctx.font = '15px "PingFang SC", "Microsoft YaHei", sans-serif';
-      y = wrapText(ctx, '本报告仅基于本机检测数据生成，仅供筛查参考，不构成医学诊断。', 52, y, W - 104, 24) + 6;
+      y = wrapText(ctx, '本报告仅基于本机检测数据生成，仅供筛查参考，不构成医学诊断。', 52, y, W - 104, 24, 4) + 6;
     }
 
-    /* 雷达 */
+    /* 雷达：圆心与半径设上限，长文案不再把图形压到页脚 */
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
     ctx.font = '600 14px "IBM Plex Mono", monospace';
-    ctx.fillText('COLOR VISION PROFILE / 色觉画像', 52, y + 34);
-    drawRadar(ctx, radarValues, radarLabels, W / 2, y + 250, 150, color);
+    ctx.fillText('COLOR VISION PROFILE / 色觉画像', 52, Math.min(470, y + 34));
+    drawRadar(ctx, radarValues, radarLabels, W / 2, Math.min(600, y + 250), 125, color);
 
-    /* 三轴数值条 */
+    /* 三轴数值条：固定底部锚点，三行落在页脚线（H-96）之上 */
     var dims = [['红色觉', ish.dimensions.protan], ['绿色觉', ish.dimensions.deutan], ['蓝色觉', ish.dimensions.tritan]];
-    var by = y + 470;
+    var by = 760;
     dims.forEach(function (d, k) {
-      var dy = by + k * 40;
+      var dy = by + k * 36;
       ctx.fillStyle = 'rgba(255,255,255,0.75)';
       ctx.font = '15px "PingFang SC", sans-serif';
       ctx.fillText(d[0], 52, dy + 14);
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
       ctx.fillRect(120, dy, W - 224, 10);
       ctx.fillStyle = color;
-      ctx.fillRect(120, dy, (W - 224) * Math.min(100, d[1]) / 100, 10);
+      var ratio = Math.max(0, Math.min(100, d[1])) / 100;
+      ctx.fillRect(120, dy, (W - 224) * ratio, 10);
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.font = '600 14px "IBM Plex Mono", monospace';
       ctx.fillText(String(d[1]), W - 84, dy + 12);

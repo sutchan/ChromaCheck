@@ -1,13 +1,13 @@
 // components/test/PathTrackingRunner.tsx — 路径追踪检测流程编排
-// chromacheck v1.9.0
+// chromacheck v1.18.0
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { TestMode } from '@/lib/types';
 import { getPathQuestions } from '@/lib/questions/path-tracking';
 import { computePathResult, scorePathTracking } from '@/lib/path-scoring';
-import { saveResult, saveProgress, loadProgress, clearProgress } from '@/lib/storage';
+import { saveResult, clearProgress } from '@/lib/storage';
 import { detectDevice } from '@/lib/format';
 import { TestProgress } from './TestProgress';
 import { PathTrackingCanvas } from './PathTrackingCanvas';
@@ -25,20 +25,11 @@ export function PathTrackingRunner({ mode }: { mode: TestMode }) {
   // eslint-disable-next-line react-hooks/purity -- useRef 初始时间戳仅作计时基准
   const startedAtRef = useRef<number>(Date.now());
 
-  useEffect(() => {
-    const p = loadProgress();
-    if (p && p.mode === mode && p.index < total) {
-      startedAtRef.current = p.startedAt ?? Date.now();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   function onResult(userPath: { x: number; y: number }[]) {
     const q = questions[idx];
     const r = scorePathTracking(q, userPath);
     const next = [...results, r];
     setResults(next);
-    saveProgress({ mode, index: idx + 1, answers: [], startedAt: startedAtRef.current });
     if (idx + 1 >= total) {
       const endedAt = Date.now();
       const result = computePathResult(next, questions, {

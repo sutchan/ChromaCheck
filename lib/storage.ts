@@ -1,7 +1,8 @@
 // lib/storage.ts — 本地存储（历史 / 设置 / 进度），SSR 安全
-// chromacheck v1.8.0
+// chromacheck v1.18.0
 import type { AppSettings, TestResult } from './types';
 import { getActiveProfileId } from './profile';
+import { byCreatedAtDesc, isTestResult } from './result-validation';
 
 const K = {
   results: 'cc.results.v1',
@@ -28,12 +29,24 @@ function isBrowser(): boolean {
 
 const DEFAULT_SETTINGS: AppSettings = { theme: 'light', cvdSafe: false, funMode: true };
 
+/** 逐字段白名单：localStorage 可被同源脚本或用户改写，非法值不得进入 UI 状态 */
+function parseSettings(raw: string): AppSettings {
+  const parsed: unknown = JSON.parse(raw);
+  if (typeof parsed !== 'object' || parsed === null) return { ...DEFAULT_SETTINGS };
+  const s = parsed as Record<string, unknown>;
+  return {
+    theme: s.theme === 'dark' ? 'dark' : 'light',
+    cvdSafe: s.cvdSafe === true,
+    funMode: s.funMode === false ? false : true,
+  };
+}
+
 export function loadSettings(): AppSettings {
   if (!isBrowser()) return { ...DEFAULT_SETTINGS };
   try {
     const raw = window.localStorage.getItem(K.settings);
     if (!raw) return { ...DEFAULT_SETTINGS };
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    return parseSettings(raw);
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
@@ -61,26 +74,15 @@ export function saveResult(r: TestResult): void {
   const all = listResults();
   const map = new Map(all.map((x) => [x.id, x]));
   map.set(withProfile.id, withProfile);
-  const arr = Array.from(map.values()).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  const arr = Array.from(map.values()).sort(byCreatedAtDesc);
   safeSet(K.results, JSON.stringify(arr.slice(0, RESULT_LIMIT)));
 }
 
 /** 全量覆盖历史（导入合并后使用），统一排序与截断 */
 export function saveAllResults(arr: TestResult[]): void {
   if (!isBrowser()) return;
-  const valid = arr.filter(isTestResult).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  const valid = arr.filter(isTestResult).sort(byCreatedAtDesc);
   safeSet(K.results, JSON.stringify(valid.slice(0, RESULT_LIMIT)));
-}
-
-function isTestResult(x: unknown): x is TestResult {
-  if (!x || typeof x !== 'object') return false;
-  const r = x as Record<string, unknown>;
-  return (
-    typeof r.id === 'string' &&
-    typeof r.createdAt === 'string' &&
-    typeof r.overall === 'string' &&
-    (r.type === null || typeof r.type === 'string')
-  );
 }
 
 export function listResults(): TestResult[] {

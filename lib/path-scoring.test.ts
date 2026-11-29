@@ -1,4 +1,4 @@
-// lib/path-scoring.test.ts v1.17.8
+// lib/path-scoring.test.ts v1.18.0
 import { describe, it, expect } from 'vitest';
 import { scorePathTracking, computePathResult } from './path-scoring';
 import type { PathTrackingQuestion, PathTrackingResult } from './types';
@@ -103,5 +103,20 @@ describe('computePathResult（多题汇总）', () => {
     expect(r.severity).toBe('moderate');
     expect(r.confidence).toBe(20);
     expect(r.analysis).toContain('绿色觉');
+  });
+
+  it('题库顺序与结果顺序不一致 → 按 questionId 配对，轴命中不串题', () => {
+    const results: PathTrackingResult[] = [
+      { questionId: 'p1', overlapScore: 40, userPath: [], passed: false },
+    ];
+    // p2 在前、p1 在后；结果只含 p1，索引配对会误用 p2 的 deutan 目标
+    const questions = [
+      pathQ({ id: 'p2', targets: ['deutan'] }),
+      pathQ({ id: 'p1', targets: ['protan'] }),
+    ];
+    const r = computePathResult(results, questions, {
+      testMode: 'standard', startedAt: 0, endedAt: 0, device: 'test',
+    });
+    expect(r.type).toBe('protanomaly');
   });
 });

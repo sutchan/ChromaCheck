@@ -1,4 +1,4 @@
-// lib/export-import.test.ts v1.9.0
+// lib/export-import.test.ts v1.18.0
 /**
  * 导出 / 导入模块测试：导出包结构、导入解析与冲突合并策略、汇总 CSV 生成。
  */
@@ -76,6 +76,13 @@ describe('导入解析', () => {
   it('results 含 null / profiles 非数组 → ok:false（阻断合并阶段 TypeError）', () => {
     expect(parseImport(JSON.stringify({ app: 'ChromaCheck', schema: 'history-bundle/v1', profiles: [], results: [null] })).ok).toBe(false);
     expect(parseImport(JSON.stringify({ app: 'ChromaCheck', schema: 'history-bundle/v1', profiles: 123, results: [] })).ok).toBe(false);
+  });
+
+  it('结果缺 answers / createdAt 不可解析 → ok:false（导入与本地读取同一口径）', () => {
+    const noAnswers = { ...result('a', '2026-09-01T00:00:00Z'), answers: undefined } as unknown as TestResult;
+    expect(parseImport(JSON.stringify(bundle([], [noAnswers]))).ok).toBe(false);
+    const badDate = result('b', 'not-a-date');
+    expect(parseImport(JSON.stringify(bundle([], [badDate]))).ok).toBe(false);
   });
 
   it('原型污染键 __proto__ → ok:false', () => {

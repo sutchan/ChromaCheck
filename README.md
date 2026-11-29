@@ -18,14 +18,14 @@
 
 **规范域名（canonical）**：<https://chroma.appti.cn>（`lib/site.ts` 的 `SITE_URL`，用于 metadata / sitemap / robots / OG URL）。旧域名 `chromacheck.app` 与 `chroma.ewuse.com` 由 `next.config.mjs` 308 永久重定向至规范域名。
 
-> **当前版本 v1.17.8**（版本单一来源见 `VERSION`）。已实现能力见下方「功能特性」；权威规范见 [docs/SPEC.md](docs/SPEC.md)。
+> **当前版本 v1.18.0**（版本单一来源见 `VERSION`）。已实现能力见下方「功能特性」；权威规范见 [docs/SPEC.md](docs/SPEC.md)。
 
 ## 功能特性
 
 - 石原氏数字图测试（快速 10 / 标准 38 题）与规则化初筛（总体结论 / 程度 / 判读稳定性 / 维度参考值）；答题支持实体键盘数字键直接输入（数字键追加、`Backspace` 删除、`Enter` 提交，附多语言操作提示）
 - 路径追踪描线、色相排列（D15）、进阶联合判读、信号灯辨识、儿童图形识别、批量检测等多种范式
 - 结果可视化（维度条形图 / 答题明细）与报告导出（PNG / 打印 PDF / 复制文字 / 色觉人格分享卡）
-- 检测历史本地存储，支持多档案、JSON 导出导入与汇总 CSV；答题草稿本机断点续测
+- 检测历史本地存储，支持多档案、JSON 导出导入与汇总 CSV；石原氏答题草稿本机断点续测（路径追踪 / 色相排列为单次短流程，不保留中间态）
 - SEO / GEO：sitemap / robots / llms.txt 与 llms-full.txt 全文索引、站点级结构化数据、PNG 社交分享图与 SSR 关键事实块
 - 响应式 + 深色模式 + 色觉安全模式 + 减少动效；结果页五种色觉视角切换（首页模拟器为 4 种）
 - 趣味体验包（进度点阵 / 章末轻科普 / 色觉人格分享卡 / 旅人称号），可一键关闭
@@ -34,10 +34,10 @@
 
 > **判读能力边界**：题库仅含演示题与消失型题（另含 3 张常规数字题），未实现真正的双数字变形 / 隐藏版，因此**不能可靠区分红 / 绿 / 蓝黄异常类型**；异常类型字段在无转换/分类题命中时输出 null（未分型，v1.15.1 起不再默认输出「绿色弱/盲」），三轴中的 tritan 为推算参考值。结果仅供初筛参考，不能替代专业医学诊断。
 
-## 当前状态（更新于 2026-11-29 / v1.17.8）
+## 当前状态（更新于 2026-11-30 / v1.18.0）
 
-- **最新功能变更**：迁移 Next.js 16 / React 19，生产依赖 critical 审计归零；首页主 CTA 先进入 `/guide`；补齐内容型文案繁体字段；规范域名收敛至 `chroma.appti.cn`；E2E 本地连续三次通过，PWA 离线覆盖完成验证。详见 [tasks-done.md](docs/tasks-done.md) §九。
-- **本轮复核（2026-11-29）**：类型检查 / 静态检查 / 122 例单元测试 / 覆盖率 / 生产构建 / 文档与 OpenAPI 校验 / E2E 两例均通过；任务清单无已完成条目残留，仅 O-10 / O-11 保留开放（详见 [tasks-done.md](docs/tasks-done.md) §十一）。
+- **最新功能变更**：v1.18.0 完成全库审查加固——本地存储与导入共用 TestResult 结构白名单（阻断脏数据进入渲染层）、维度分只按已作答题目统计、路径追踪与色相排列移除无效断点恢复、分享卡重排避免数值条压页脚、点阵图遮罩与点阵缓存、关键交互补语义化 id。详见 [CHANGELOG.md](CHANGELOG.md) 与 [tasks-done.md](docs/tasks-done.md) §十二。
+- **本轮复核（2026-11-30）**：类型检查 / 静态检查 / 128 例单元测试 / 覆盖率 / 生产构建 / 文档与 OpenAPI 校验 / E2E 两例均通过；任务清单无已完成条目残留，仅 O-10 / O-11 保留开放。
 - **已知边界**：组件测试未引入；判读未分型；CI 连续三次运行由外部触发验证；本地 `next build` 可能受 IDE 安全删除护栏拦截（CI 不受影响）。
 - **待办事项**：唯一来源为 [docs/tasks.md](docs/tasks.md)。当前活跃项仅 O-10 / O-11 两个产品远景；本文件不维护第二份任务清单。
 - **关键决策**：纯前端 + 本地优先、无服务端业务 API；检测数据不上传，仅 GA4 匿名访问统计；三语优先级简中 > 繁中 > 英文；字体真自托管；7 个扁平 `localStorage` 键；版本与 build 仅在页脚展示；任务状态单一来源；CI 使用 `npm ci` 并保留覆盖率 / E2E 门禁。
@@ -97,7 +97,7 @@ chromacheck/
 │                   #   画布导出（report-canvas、sharecard-canvas）/ 趣味（fun、sharecard）/
 │                   #   i18n/（简繁英字典与 t()）/ profile / export-import / ishihara / storage /
 │                   #   learn-data / privacy-data / license / format / analytics /
-│                   #   *.test.ts（Vitest 17 文件 122 例）
+│                   #   *.test.ts（Vitest 17 文件 128 例）
 ├── public/         # PWA sw.js / og-default.svg / og-default.png（1200×630 社交图）/ icons/（3 个 PNG 图标）
 ├── scripts/        # check-openapi.mjs / check-docs.mjs（CI 门禁）
 ├── e2e/             # Playwright 主链路回归（main-flow.spec.ts）

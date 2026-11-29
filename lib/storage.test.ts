@@ -1,4 +1,4 @@
-// lib/storage.test.ts v1.7.7
+// lib/storage.test.ts v1.18.0
 /**
  * storage 封装仅依赖标准 Storage API：由 vitest.setup.ts 注入内存版
  * localStorage（window 指向 globalThis），纯 node 环境即可完整覆盖读写与降级路径。
@@ -60,6 +60,16 @@ describe('结果存取', () => {
     expect(all.map((r) => r.id)).toEqual(['ok']);
   });
 
+  it('缺必需字段（answers）或 overall 非法 → 过滤，避免渲染层 TypeError', () => {
+    const broken = {
+      id: 'broken', schema: 'cc.result/v1', version: '1.0.0', createdAt: '2026-09-01T00:00:00Z',
+      testMode: 'quick', overall: 'weird', type: null, severity: null, confidence: 90,
+      durationMs: 1000, analysis: '', confidenceNote: '', device: 'test',
+    };
+    localStorage.setItem('cc.results.v1', JSON.stringify([broken, result('ok', '2026-09-02T00:00:00Z')]));
+    expect(listResults().map((r) => r.id)).toEqual(['ok']);
+  });
+
   it('存储内容损坏（非法 JSON）→ 返回空数组而非抛出', () => {
     localStorage.setItem('cc.results.v1', '{broken');
     expect(listResults()).toEqual([]);
@@ -101,6 +111,11 @@ describe('设置', () => {
 
   it('设置内容损坏 → 回退默认值', () => {
     localStorage.setItem('cc.settings.v1', '{broken');
+    expect(loadSettings()).toEqual({ theme: 'light', cvdSafe: false, funMode: true });
+  });
+
+  it('非法字段按白名单纠正，脏值不进入主题 / 趣味开关', () => {
+    localStorage.setItem('cc.settings.v1', JSON.stringify({ theme: 'purple', cvdSafe: 'yes', funMode: 0 }));
     expect(loadSettings()).toEqual({ theme: 'light', cvdSafe: false, funMode: true });
   });
 });

@@ -1,5 +1,5 @@
 // lib/scoring.ts — 判读引擎（移植自 prototype/scoring.js，纯函数）
-// chromacheck v1.17.8
+// chromacheck v1.18.0
 import type {
   AnswerRecord,
   DeficiencyType,
@@ -45,7 +45,7 @@ export function scoreIshihara(answers: AnswerRecord[], questions: Question[], la
   let correct = 0;
   let vanishWrong = 0;
   let vanishTotal = 0;
-  let hiddenRight = 0;
+  let hiddenRead = 0;
   let hiddenTotal = 0;
   let protanHit = 0;
   let deutanHit = 0;
@@ -69,7 +69,8 @@ export function scoreIshihara(answers: AnswerRecord[], questions: Question[], la
     }
     if (q.type === 'hidden') {
       hiddenTotal++;
-      if (ua.trim() !== '') hiddenRight++;
+      // 隐藏题答出数字 = 可疑（看不见却读出内容），命名按语义记作「读出」
+      if (ua.trim() !== '') hiddenRead++;
     }
     if (q.type === 'transformation' || q.type === 'classification') {
       if (matches(q, ua, 'protan')) protanHit++;
@@ -77,10 +78,10 @@ export function scoreIshihara(answers: AnswerRecord[], questions: Question[], la
     }
   });
 
-  // 未作答不得计为错误：否则 20 题答 15、对 10 时错误率被夸大为 10/15=67%，误判色盲
+  // 未作答不得计为错误：维度分同样只按已作答题目统计，避免答得少时分值被稀释
   const answeredWrong = Math.max(answered - correct, 0);
-  const wrong = Math.max(total - correct, 0);
-  const base = Math.round(Math.min(100, (wrong / Math.max(total, 1)) * 130));
+  const wrongRate = answeredWrong / Math.max(answered, 1);
+  const base = Math.round(Math.min(100, wrongRate * 130));
   const dimensions = {
     protan: clamp(base + protanHit * 8 - deutanHit * 3, 0, 100),
     deutan: clamp(base + deutanHit * 8 - protanHit * 3, 0, 100),
@@ -88,13 +89,12 @@ export function scoreIshihara(answers: AnswerRecord[], questions: Question[], la
   };
 
   let overall: Overall = 'normal';
-  const wrongRate = answeredWrong / Math.max(answered, 1);
   if (answered < total * 0.5) overall = 'inconclusive';
   else if (vanishWrong >= 4 || wrongRate >= 0.6) overall = 'suspected_blindness';
   else if (
     vanishWrong >= 2 ||
     wrongRate >= 0.3 ||
-    (hiddenTotal > 0 && hiddenRight >= Math.ceil(hiddenTotal / 2))
+    (hiddenTotal > 0 && hiddenRead >= Math.ceil(hiddenTotal / 2))
   )
     overall = 'suspected_deficiency';
   if (demoWrong > 0 && protanHit === 0 && deutanHit === 0 && wrongRate < 0.3) overall = 'inconclusive';

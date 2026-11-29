@@ -1,5 +1,5 @@
 // components/test/Numpad.tsx — 数字键盘
-// chromacheck v1.9.0
+// chromacheck v1.18.0
 'use client';
 
 import React from 'react';
@@ -18,6 +18,7 @@ export function Numpad({ onDigit, onBackspace, onClear }: NumpadProps) {
   const { t } = useLang();
   return (
     <div
+      id="numpad"
       role="group"
       aria-label={t('test.numpadLabel')}
       style={{
@@ -31,20 +32,21 @@ export function Numpad({ onDigit, onBackspace, onClear }: NumpadProps) {
       {KEYS.map((k, i) => {
         if (k === 'clear') {
           return (
-            <button key={i} type="button" className="btn btn-ghost" style={{ height: 52 }} onClick={onClear} aria-label={t('test.numpadClear')}>
+            <button id="numpad-clear" key={i} type="button" className="btn btn-ghost" style={{ height: 52 }} onClick={onClear} aria-label={t('test.numpadClear')}>
               <Icon name="x" size={18} />
             </button>
           );
         }
         if (k === 'back') {
           return (
-            <button key={i} type="button" className="btn btn-ghost" style={{ height: 52 }} onClick={onBackspace} aria-label={t('test.numpadBack')}>
+            <button id="numpad-back" key={i} type="button" className="btn btn-ghost" style={{ height: 52 }} onClick={onBackspace} aria-label={t('test.numpadBack')}>
               <Icon name="reset" size={18} />
             </button>
           );
         }
         return (
           <button
+            id={`numpad-key-${k}`}
             key={i}
             type="button"
             className="btn btn-ghost"

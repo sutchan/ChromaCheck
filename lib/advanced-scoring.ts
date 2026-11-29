@@ -1,5 +1,5 @@
 // lib/advanced-scoring.ts — 进阶版三模块联合判读（v1.3）
-// chromacheck v1.17.8
+// chromacheck v1.18.0
 import type {
   AnswerRecord,
   DeficiencyType,
@@ -34,11 +34,13 @@ function typeFromAdvanced(
   }
   let protanFail = 0;
   let deutanFail = 0;
-  pathResults.forEach((r, i) => {
+  pathResults.forEach((r) => {
     if (!r.passed) {
-      const t = pathQuestions[i]?.targets ?? [];
-      if (t.includes('protan')) protanFail++;
-      if (t.includes('deutan')) deutanFail++;
+      // 与 path-scoring 一致：按 questionId 配对，避免结果顺序与题库顺序不一致时错算
+      const q = pathQuestions.find((x) => x.id === r.questionId);
+      const targets = q?.targets ?? [];
+      if (targets.includes('protan')) protanFail++;
+      if (targets.includes('deutan')) deutanFail++;
     }
   });
   // 路径两轴均无命中时不得默认分型；与 scoreIshihara / SPEC §6.4 的未分型口径一致

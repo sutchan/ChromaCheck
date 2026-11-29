@@ -1,9 +1,9 @@
 // components/test/IshiharaPlate.tsx — 点阵检测图渲染（移植自 prototype/ishihara.js）
-// chromacheck v1.17.8
+// chromacheck v1.18.0
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { buildDots, mulberry32, PALETTE, simulate } from '@/lib/ishihara';
+import { buildDots, mulberry32, PALETTE, simulate, type Dot } from '@/lib/ishihara';
 import type { PlateType } from '@/lib/types';
 import { useLang } from '@/components/layout/LangProvider';
 import type { DictKey } from '@/lib/i18n';
@@ -30,6 +30,9 @@ export interface IshiharaPlateProps {
 }
 
 function buildMask(text: string, size: number): (x: number, y: number) => boolean {
+  const key = `${size}|${text}`;
+  const cached = maskCache.get(key);
+  if (cached) return cached;
   const off = document.createElement('canvas');
   off.width = off.height = size;
   const c = off.getContext('2d');
@@ -41,8 +44,35 @@ function buildMask(text: string, size: number): (x: number, y: number) => boolea
   c.font = `700 ${fs}px Archivo, "PingFang SC", system-ui, sans-serif`;
   c.fillText(text, size / 2, size / 2 + fs * 0.02);
   const data = c.getImageData(0, 0, size, size).data;
-  return (x, y) => data[((y | 0) * size + (x | 0)) * 4 + 3] > 110;
+  const fn = (x: number, y: number) => data[((y | 0) * size + (x | 0)) * 4 + 3] > 110;
+  remember(maskCache, key, fn);
+  return fn;
 }
+
+/** 生成并缓存点阵：cvd / 配色切换时复用同一批点，避免每次重建 1600 点与离屏遮罩 */
+function getDots(seed: number, size: number, dots: number): Dot[] {
+  const key = `${seed | 0}|${size}|${dots}`;
+  const cached = dotsCache.get(key);
+  if (cached) return cached;
+  const rng = mulberry32((seed || 1) * 9176 + 13);
+  const list = buildDots(rng, size, 9, 15, dots);
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = (rng() * (i + 1)) | 0;
+    const tmp = list[i];
+    list[i] = list[j];
+    list[j] = tmp;
+  }
+  remember(dotsCache, key, list);
+  return list;
+}
+
+function remember<T>(cache: Map<string, T>, key: string, value: T): void {
+  if (cache.size >= 12) cache.clear();
+  cache.set(key, value);
+}
+
+const maskCache = new Map<string, (x: number, y: number) => boolean>();
+const dotsCache = new Map<string, Dot[]>();
 
 export function IshiharaPlate({
   type,
@@ -67,16 +97,9 @@ export function IshiharaPlate({
     if (!ctx) return;
     const c = ctx;
 
-    const rng = mulberry32((seed || 1) * 9176 + 13);
     const pal = PALETTE[type] || PALETTE.normal;
     const inGlyph = text ? buildMask(text, size) : () => false;
-    const dotList = buildDots(rng, size, 9, 15, dots);
-    for (let i = dotList.length - 1; i > 0; i--) {
-      const j = (rng() * (i + 1)) | 0;
-      const t = dotList[i];
-      dotList[i] = dotList[j];
-      dotList[j] = t;
-    }
+    const dotList = getDots(seed, size, dots);
 
     function paint(progress: number) {
       c.clearRect(0, 0, size, size);

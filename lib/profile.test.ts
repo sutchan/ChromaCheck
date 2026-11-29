@@ -1,4 +1,4 @@
-// lib/profile.test.ts v1.9.0
+// lib/profile.test.ts v1.18.0
 /**
  * 本地档案模块测试：CRUD、默认档案、当前档案切换与损坏数据回退。
  * 依赖 vitest.setup.ts 注入的内存版 localStorage（window 指向 globalThis）。
@@ -86,6 +86,12 @@ describe('档案管理', () => {
   it('档案数据损坏（非法 JSON）→ 回退默认档案而非抛出', () => {
     store().setItem('cc.profiles.v1', '{broken');
     expect(listProfiles().map((p) => p.id)).toEqual(['default']);
+  });
+
+  it('数组中混入 null / 缺字段元素 → 只保留合法档案，不整体丢弃', () => {
+    const ok = { id: 'p_ok', name: '爸爸', avatar: '🧑', createdAt: '2026-09-01T00:00:00.000Z' };
+    store().setItem('cc.profiles.v1', JSON.stringify([null, { id: 'p1' }, 'oops', ok]));
+    expect(listProfiles().map((p) => p.id)).toEqual(['default', 'p_ok']);
   });
 
   it('saveAllProfiles 全量覆盖', () => {

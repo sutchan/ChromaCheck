@@ -53,7 +53,7 @@ window.CC = window.CC || {};
     var root = q('frame');
     root.innerHTML = s.render();
     if (s.mount) s.mount(root);
-    q('routeSel').value = CC.state.route;
+    q('route-select').value = CC.state.route;
     document.title = s.title + ' · 色辨 ChromaCheck 原型 v0.1.2';
     fit();
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -187,7 +187,7 @@ window.CC = window.CC || {};
 
   /* ---------- 外壳控件 ---------- */
   function bindChrome() {
-    var sel = q('routeSel');
+    var sel = q('route-select');
     CC.routes.forEach(function (r) {
       var o = document.createElement('option');
       o.value = r.key; o.textContent = r.group + ' · ' + r.label;

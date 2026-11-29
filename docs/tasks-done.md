@@ -1,7 +1,7 @@
 # 已完成任务归档
 
 > 来源：`./tasks.md`。已完成的条目从任务清单移入本文档，保留目标与实现摘要以便回溯。
-> **最后更新：2026-11-29（任务治理与全库复核）**（当前版本 **v1.17.8**）：归档范围覆盖 T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、v1.15.0 起见 §七、2026-11-27 两轮任务（§八 / §九）及 2026-11-29 复核（§十一）。未完成任务见 `./tasks.md`（当前任务清单）。
+> **最后更新：2026-11-30（v1.18.0 代码审查与加固）**（当前版本 **v1.18.0**）：归档范围覆盖 T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、v1.15.0 起见 §七、2026-11-27 两轮任务（§八 / §九）、2026-11-29 复核（§十一）、2026-11-30 提交与 CI 复核（§十二）及 2026-11-30 v1.18.0 代码审查加固（§十三）。未完成任务见 `./tasks.md`（当前任务清单）。
 
 ---
 
@@ -308,3 +308,41 @@
 | — | `app/` 与 `components/` 未发现未登记的 `TODO` / `FIXME`；`npm ls --depth=0` 无 extraneous / missing / invalid | 无需处理 |
 
 **审查总结**：未发现 P0 级缺陷；P1 均为文档与元数据事实偏差（已修），代码侧 `lint` / `type-check` / 122 例单测 / 覆盖率门禁 / 生产构建（29 路由） / 文档与 OpenAPI 校验 / E2E（2/2）全部通过。判读能力边界（未分型、非医学诊断）在 README、SPEC 与结果页保持一致的披露口径。
+
+---
+
+## 十二、2026-11-30 提交与 CI 复核（v1.17.8）
+
+> 本轮仅做复核，无条目迁移——`tasks.md` 中已无已完成项（O-10 / O-11 仍阻塞）。证据承接 §十一。
+
+- **提交与推送**：`335e422 docs: 刷新任务文档并修正审查发现的过期口径`（12 文件，+111 / −33），已推送 `origin/main`（`14dd312..335e422`）；工作区干净，与远程同步（0 ahead / 0 behind）。
+- **云端 CI**：GitHub Actions `CI` run 63（`335e422`）completed / **success**（lint、type-check、单测、覆盖率、构建、文档与 OpenAPI 校验、E2E 全绿）；`release` job 未触发，未新增 tag / Release，版本仍为 v1.17.8。
+- **任务复核**：O-10（云账号与跨设备同步）与 O-11（AI 辅助判读与开放 API）均为 P3、前置条件未满足，本轮无可实施项，维持阻塞；未新增任务。
+- **验收口径**：本地结果仍为 2026-11-29 实测（§11.3），本轮新增证据仅为 CI run 63 全绿。
+
+## 十三、2026-11-30 v1.18.0 代码审查与加固
+
+> 本轮为全仓代码审查 / 重构交付，未从 `tasks.md` 迁入条目；`tasks.md` 仍仅保留 O-10 / O-11（P3 阻塞）。
+
+### 13.1 修复与安全问题
+
+- **判读维度分口径**：`lib/scoring.ts` 维度分原用 `wrong / total`，与 `wrongRate` / severity 的 `answeredWrong / answered` 口径不一致，导致「20 题只答 10 题且全对」时维度虚高到 65。统一为 `answeredWrong / max(answered,1)`，删除冗余 `wrong`；`hiddenRight` 更名为 `hiddenRead`。
+- **题型与结果错位**：`lib/path-scoring.ts` / `lib/advanced-scoring.ts` 按数组顺序配对题目，题库顺序与结果顺序不一致时会串题误判类型；改为按 `questionId` 查找题目。
+- **本地存储与导入校验**：新增 `lib/result-validation.ts`（TestResult / 档案结构白名单 + 稳定排序），`storage.ts` 的 `listResults` / `saveAllResults` 与 `export-import.ts` 的 `parseImport` 共用；设置项改为逐字段白名单（`theme` 仅 dark/light、`cvdSafe` 仅 true、`funMode` 仅 false 才关），脏值不再进入 DOM。
+- **档案数组容错**：`lib/profile.ts` 的 `listProfiles` 过滤 null / 缺字段元素，单个脏条目不再导致整份档案回退默认；`uid()` 优先 `crypto.randomUUID`。
+- **分享卡**：脚注 `canvas.stability` 模板漏传 `{m}` 导致生成图出现字面占位符，补 `testMode`；顶部点阵由左上移至右上，避免遮挡品牌行；雷达标题 / 圆心 / 半径与三轴条固定锚点重排，`wrapText` 增加 `maxLines` 截断。
+- **无效断点恢复**：`PathTrackingRunner` / `HueArrangementRunner` 仅恢复 `startedAt`、不恢复进度，重做全部题却沿用旧开始时间导致 `durationMs` 虚高；移除（石原氏 `TestRunner` 保留断点续测）。
+- **安全**：`Footer.tsx` 外链补 `rel="noopener noreferrer"`；确认生产代码 `dangerouslySetInnerHTML` 仅用于 JSON-LD 与主题内联脚本且经 `safeJson()` 转义。
+
+### 13.2 规范对齐与拆分
+
+- **语义化 id**：`cvd-simulator` / `cvd-option-*`、`numpad` / `numpad-key-*` / `numpad-clear` / `numpad-back`、`test-progress` / `test-progress-bar`、`export-png-btn` / `print-pdf-btn` / `copy-report-btn` / `share-card-btn`（原 `shareCardBtn`）/ `retest-link` / `view-history-link`；原型 `route-select`（原 `routeSel`）同步。
+- **文件拆分**：全仓 164 个 ts/tsx/mjs/js 文件 0 个 >200 行；`lib/export-import.ts` 拆出 `result-validation.ts` 后约 170 行。
+- **性能**：`IshiharaPlate` 增加模块级点阵 / 遮罩缓存（容量 12），切换 cvd 视角不再重复重建 1600 点与 `getImageData`。
+
+### 13.3 验证与版本
+
+- `npm run lint` / `type-check` / `build`（29 路由）/ `check:docs` / `check:openapi` 全绿；`npm test` 17 文件 **128 例**（新增 6 例）全通过；覆盖率 lines 84.21% / branches 84.76% / functions 86.45%；`npm run e2e -- --retries=0` 2/2 通过（主链路 29.8s、语言切换 2.3s）。
+- 分享卡用临时 Playwright 脚本构造 localStorage 结果、访问 `/result/smoke-share` 实际导出 PNG 复核：雷达、三轴条、页脚无重叠，占位符已消除。注意 dev server 需用 `localhost` 访问，`127.0.0.1` 会被 Next 跨源策略拦截导致客户端不 hydrate。
+- 版本按 SPEC §8.2 取 **1.18.0**（minor：新增语义 id 与修复，无破坏性），同步 `VERSION` / `package.json` / `package-lock.json` / CHANGELOG 新节 / README 徽章 / 14 份文档版本位；仅修改过的源码文件头注释 bump。
+

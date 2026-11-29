@@ -1,5 +1,5 @@
 // components/home/CvdSimulator.tsx — 色觉模拟交互
-// chromacheck v1.9.0
+// chromacheck v1.18.0
 'use client';
 
 import React, { useState } from 'react';
@@ -20,7 +20,7 @@ export function CvdSimulator() {
   const [cvd, setCvd] = useState('none');
   const sample = QUESTIONS[3]; // 转换题，差异最明显
   return (
-    <div className="card stack" style={{ gap: 'var(--s-4)', alignItems: 'center' }}>
+    <div id="cvd-simulator" className="card stack" style={{ gap: 'var(--s-4)', alignItems: 'center' }}>
       <div className="stack" style={{ gap: 4, alignItems: 'center', textAlign: 'center' }}>
         <h3 style={{ margin: 0 }}>{t('cvd.title')}</h3>
         <span className="muted" style={{ fontSize: '0.9rem' }}>
@@ -28,9 +28,10 @@ export function CvdSimulator() {
         </span>
       </div>
       <IshiharaPlate type={sample.type} text={sample.answer} seed={sample.plate} cvd={cvd} maxWidth={320} />
-      <div className="row" style={{ gap: 'var(--s-2)', flexWrap: 'wrap', justifyContent: 'center' }}>
+      <div id="cvd-options" className="row" style={{ gap: 'var(--s-2)', flexWrap: 'wrap', justifyContent: 'center' }}>
         {OPTIONS.map((o) => (
           <button
+            id={`cvd-option-${o.value}`}
             key={o.value}
             type="button"
             className={`btn ${cvd === o.value ? 'btn-primary' : 'btn-ghost'}`}

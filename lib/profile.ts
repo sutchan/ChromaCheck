@@ -1,5 +1,5 @@
 // lib/profile.ts — 本地档案（家庭多成员），本地优先，不收集 PII
-// chromacheck v1.9.1
+// chromacheck v1.18.0
 import { t, type Lang } from './i18n';
 
 /** 本地档案（v1.8.1：家庭多成员 / 批量检测，本地优先，不收集 PII） */
@@ -38,7 +38,20 @@ function safeSet(key: string, value: string): void {
 }
 
 function uid(): string {
-  return 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const uuid = globalThis.crypto?.randomUUID?.();
+  return uuid ? `p_${uuid}` : 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+
+/** 档案结构白名单：脏数组中的 null / 缺字段元素不得进入渲染层 */
+function isProfile(x: unknown): x is Profile {
+  if (!x || typeof x !== 'object') return false;
+  const p = x as Record<string, unknown>;
+  return (
+    typeof p.id === 'string' && p.id.length > 0 &&
+    typeof p.name === 'string' &&
+    typeof p.avatar === 'string' &&
+    typeof p.createdAt === 'string'
+  );
 }
 
 export function getDefaultProfile(lang: Lang = 'zh'): Profile {
@@ -50,10 +63,12 @@ export function listProfiles(): Profile[] {
   try {
     const raw = safeGet(K_PROFILES);
     if (!raw) return [getDefaultProfile()];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) return [getDefaultProfile()];
-    if (!parsed.some((p: Profile) => p.id === DEFAULT_ID)) parsed.unshift(getDefaultProfile());
-    return parsed;
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [getDefaultProfile()];
+    const list = parsed.filter(isProfile);
+    if (list.length === 0) return [getDefaultProfile()];
+    if (!list.some((p) => p.id === DEFAULT_ID)) list.unshift(getDefaultProfile());
+    return list;
   } catch {
     return [getDefaultProfile()];
   }

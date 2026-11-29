@@ -1,5 +1,5 @@
 // components/layout/Footer.tsx — 页脚
-// chromacheck v1.16.3
+// chromacheck v1.18.0
 'use client';
 
 import React from 'react';
@@ -32,7 +32,7 @@ export function Footer() {
           <div className="row" style={{ gap: 'var(--s-5)', flexWrap: 'wrap' }}>
             <Link href="/learn" className="muted" style={{ fontSize: '0.9rem' }}>{t('footer.learn')}</Link>
             <Link href="/privacy" className="muted" style={{ fontSize: '0.9rem' }}>{t('footer.privacy')}</Link>
-            <a href="https://github.com/sutchan/ChromaCheck" target="_blank" rel="noreferrer" className="muted" style={{ fontSize: '0.9rem' }} aria-label={t('footer.githubAria')}>GitHub</a>
+            <a href="https://github.com/sutchan/ChromaCheck" target="_blank" rel="noopener noreferrer" className="muted" style={{ fontSize: '0.9rem' }} aria-label={t('footer.githubAria')}>GitHub</a>
           </div>
         </div>
         <div className="muted" style={{ fontSize: '0.82rem', borderTop: '1px solid var(--border)', paddingTop: 'var(--s-4)' }}>

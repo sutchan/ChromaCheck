@@ -1,4 +1,4 @@
-// lib/scoring.test.ts v1.17.8
+// lib/scoring.test.ts v1.18.0
 import { describe, it, expect } from 'vitest';
 import { scoreIshihara, computeResult } from './scoring';
 import type { AnswerRecord, Question } from './types';
@@ -121,6 +121,14 @@ describe('scoreIshihara', () => {
     expect(r.overall).toBe('suspected_deficiency');
     expect(r.type).toBeNull(); // 无轴命中时未分型（v1.15.1 起不再默认 deutan 系）
     expect(r.severity).toBe('moderate');
+  });
+
+  it('维度分只按已作答统计：20 题答 10 题且全对 → 维度 0，不再虚高', () => {
+    const questions = Array.from({ length: 20 }, (_, i) => q(`v${i}`));
+    const answers = questions.slice(0, 10).map((x) => a(x.id, '12'));
+    const r = scoreIshihara(answers, questions);
+    expect(r.overall).toBe('normal'); // 已作答部分全对，覆盖率恰好 50%
+    expect(r.dimensions).toEqual({ protan: 0, deutan: 0, tritan: 0 });
   });
 });
 

@@ -1,5 +1,5 @@
 // lib/path-scoring.ts — 路径追踪判读（v1.1）
-// chromacheck v1.17.8
+// chromacheck v1.18.0
 import type {
   DeficiencyType,
   Overall,
@@ -97,11 +97,13 @@ export function computePathResult(
 
   let protanFail = 0;
   let deutanFail = 0;
-  results.forEach((r, i) => {
+  results.forEach((r) => {
     if (!r.passed) {
-      const t = questions[i]?.targets ?? [];
-      if (t.includes('protan')) protanFail++;
-      if (t.includes('deutan')) deutanFail++;
+      // 按 questionId 配对：恢复进度或结果顺序变化时，索引配对会错算轴命中
+      const q = questions.find((x) => x.id === r.questionId);
+      const targets = q?.targets ?? [];
+      if (targets.includes('protan')) protanFail++;
+      if (targets.includes('deutan')) deutanFail++;
     }
   });
 

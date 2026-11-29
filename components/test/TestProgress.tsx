@@ -1,5 +1,5 @@
 // components/test/TestProgress.tsx — 检测进度
-// chromacheck v1.9.0
+// chromacheck v1.18.0
 'use client';
 
 import React from 'react';
@@ -25,9 +25,10 @@ export interface TestProgressProps {
 
 export function TestProgress({ index, total, current, label }: TestProgressProps) {
   const { t } = useLang();
-  const pct = Math.round((index / total) * 100);
+  // total 为 0（题库加载失败）时避免 NaN% 宽度
+  const pct = total > 0 ? Math.round((index / total) * 100) : 0;
   return (
-    <div className="stack" style={{ gap: 'var(--s-2)' }}>
+    <div id="test-progress" className="stack" style={{ gap: 'var(--s-2)' }}>
       <div className="row between">
         <span className="chip">{label ?? (current ? t(TYPE_LABEL_KEY[current.type]) : t('test.inProgress'))}</span>
         <span className="muted" style={{ fontSize: '0.9rem' }}>
@@ -35,10 +36,11 @@ export function TestProgress({ index, total, current, label }: TestProgressProps
         </span>
       </div>
       <div
+        id="test-progress-bar"
         role="progressbar"
         aria-valuenow={index}
         aria-valuemin={0}
-        aria-valuemax={total}
+        aria-valuemax={Math.max(total, 1)}
         style={{ height: 8, background: 'var(--bg-sunken)', borderRadius: 999, overflow: 'hidden' }}
       >
         <div
