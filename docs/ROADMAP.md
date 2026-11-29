@@ -237,7 +237,7 @@ v1.0 (MVP) ──→ v1.1 (完善) ──→ v1.5 (进阶) ──→ v2.0 (平�
 ### O-03 补齐覆盖率门禁与关键路径 E2E
 
 - **背景**：17 文件 116 例覆盖判读与工具逻辑，UI 主链路此前无自动回归。
-- **方案（已落地）**：① `vitest.config.ts` 配置 V8 覆盖率与阈值，CI 已执行 `npm run test:coverage`（实测 89.53% lines / 84.3% branches / 87.64% functions）；② Playwright 配置、依赖、脚本与 CI 已接入，`e2e/main-flow.spec.ts` 覆盖首页 → `/guide` → `/test` → 石原氏快速 → 结果，本地连续三次稳定通过；CI 三次由外部触发验证。
+- **方案（已落地）**：① `vitest.config.ts` 配置 V8 覆盖率与阈值，CI 已执行 `npm run test:coverage`（v1.17.6 时实测 89.53% lines / 84.3% branches / 87.64% functions；v1.17.8 实测见 TESTING.md）；② Playwright 配置、依赖、脚本与 CI 已接入，`e2e/main-flow.spec.ts` 覆盖首页 → `/guide` → `/test` → 石原氏快速 → 结果，本地连续三次稳定通过；CI 三次由外部触发验证。
 - **预期效果**：覆盖率可量化并纳入门禁；核心链路回归从人工 15 分钟降至自动 ~2 分钟。
 - **优先级**：**P1**（质量），建议 2026-12-19 前完成。
 
@@ -265,16 +265,16 @@ v1.0 (MVP) ──→ v1.1 (完善) ──→ v1.5 (进阶) ──→ v2.0 (平�
 ### O-07 结果容量提示与归档
 
 - **背景**：结果上限 30 条，超出会覆盖最早记录；用户此前无感知。
-- **方案**：在历史页显示「N/30 条」容量指示，达到上限时提示导出 JSON 归档；存储写入失败用非阻断提示告知。**当前进展**：`RESULT_LIMIT` / `consumeWriteFailure()`、三语容量与失败提示、历史页容量条均已落地，待界面验收（见 [tasks.md](./tasks.md) O-07）。
+- **方案**：在历史页显示「N/30 条」容量指示，达到上限时提示导出 JSON 归档；存储写入失败用非阻断提示告知。**当前进展**：`RESULT_LIMIT` / `consumeWriteFailure()`、三语容量与失败提示、历史页容量条均已落地并归档（见 [tasks-done.md](./tasks-done.md) §八 O-07）；界面观感纳入人工检查清单，不再作为代码任务待办。
 - **预期效果**：数据丢失投诉风险下降；用户备份率可通过导出按钮点击事件观测（不采集健康数据）。
 - **优先级**：**P2**（用户体验），建议 2027-01-15 前完成。
 
 ### O-08 环境变量示例与文档同步
 
 - **背景**：`app/layout.tsx` 实际读取 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` 与 `NEXT_PUBLIC_BING_SITE_VERIFICATION`；两变量已补入 `.env.example` 与 DEPLOYMENT §5。
-- **方案**：在 `.env.example` 增加两项注释行（已完成）；将「环境变量校验」纳入 CI 静态检查，避免代码读取与示例脱节（未完成）。当前进展见 [tasks.md](./tasks.md) O-08。
+- **方案**：在 `.env.example` 增加两项注释行（已完成）；将「环境变量校验」纳入 CI 静态检查，避免代码读取与示例脱节（已完成：`scripts/check-docs.mjs` 比对 `process.env.NEXT_PUBLIC_*` 与 `.env.example`，随 `npm run check:docs` 进 CI）。实现与证据见 [tasks-done.md](./tasks-done.md) §八 O-08。
 - **预期效果**：环境变量漏配导致的站点验证失败归零。
-- **优先级**：**P2**（文档一致性，见 [tasks.md](./tasks.md) O-08），建议 2027-02-01 前完成。
+- **优先级**：**P2**（文档一致性），已完成归档，不再作为待办跟踪。
 
 ### O-09 域名收敛
 

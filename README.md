@@ -34,9 +34,10 @@
 
 > **判读能力边界**：题库仅含演示题与消失型题（另含 3 张常规数字题），未实现真正的双数字变形 / 隐藏版，因此**不能可靠区分红 / 绿 / 蓝黄异常类型**；异常类型字段在无转换/分类题命中时输出 null（未分型，v1.15.1 起不再默认输出「绿色弱/盲」），三轴中的 tritan 为推算参考值。结果仅供初筛参考，不能替代专业医学诊断。
 
-## 当前状态（更新于 2026-11-27 / v1.17.8）
+## 当前状态（更新于 2026-11-29 / v1.17.8）
 
 - **最新功能变更**：迁移 Next.js 16 / React 19，生产依赖 critical 审计归零；首页主 CTA 先进入 `/guide`；补齐内容型文案繁体字段；规范域名收敛至 `chroma.appti.cn`；E2E 本地连续三次通过，PWA 离线覆盖完成验证。详见 [tasks-done.md](docs/tasks-done.md) §九。
+- **本轮复核（2026-11-29）**：类型检查 / 静态检查 / 122 例单元测试 / 覆盖率 / 生产构建 / 文档与 OpenAPI 校验 / E2E 两例均通过；任务清单无已完成条目残留，仅 O-10 / O-11 保留开放（详见 [tasks-done.md](docs/tasks-done.md) §十一）。
 - **已知边界**：组件测试未引入；判读未分型；CI 连续三次运行由外部触发验证；本地 `next build` 可能受 IDE 安全删除护栏拦截（CI 不受影响）。
 - **待办事项**：唯一来源为 [docs/tasks.md](docs/tasks.md)。当前活跃项仅 O-10 / O-11 两个产品远景；本文件不维护第二份任务清单。
 - **关键决策**：纯前端 + 本地优先、无服务端业务 API；检测数据不上传，仅 GA4 匿名访问统计；三语优先级简中 > 繁中 > 英文；字体真自托管；7 个扁平 `localStorage` 键；版本与 build 仅在页脚展示；任务状态单一来源；CI 使用 `npm ci` 并保留覆盖率 / E2E 门禁。
@@ -67,7 +68,7 @@ Next.js 16（App Router）+ TypeScript + Tailwind CSS（设计令牌 / CSS 变�
 
 ## 快速开始
 
-要求 Node.js 22 LTS（最低 ≥ 18.17；CI 固定 Node 22）。
+要求 Node.js 22 LTS（Next.js 16 最低 ≥ 20.9；CI 固定 Node 22）。
 
 ```bash
 npm ci               # 安装依赖（仓库已提交 package-lock.json，CI 与 Dockerfile 固定 npm ci）
@@ -102,7 +103,7 @@ chromacheck/
 ├── e2e/             # Playwright 主链路回归（main-flow.spec.ts）
 ├── reports/         # 文档 / OpenAPI 校验产物
 ├── Dockerfile / docker-compose.yml   # 自托管镜像与编排模板（node:22-alpine + standalone）
-├── playwright.config.ts             # Playwright E2E 配置（baseURL 127.0.0.1:3000）
+├── playwright.config.ts             # Playwright E2E 配置（baseURL 127.0.0.1:3101）
 ├── docs/           # 项目文档（SPEC.md 为权威总纲）+ images/ 界面截图
 ├── prototype/      # 高保真静态原型（设计验证参考，无运行依赖）
 ├── .github/        # 贡献指南 + CI workflow + issue/PR 模板

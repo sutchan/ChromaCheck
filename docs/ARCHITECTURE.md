@@ -421,9 +421,9 @@ cc.batch.v1        # 批量检测名单（app/test/batch/page.tsx）
 
 | 方法 | 路径 | 说明 | 状态 |
 |------|------|------|------|
-| GET | `/api/health` | 健康检查 | 规划中，未实现 |
+| GET | `/api/health` | 健康检查 | 规划中，未实现（见 tasks.md O-11） |
 | POST | `/api/analytics/event` | 匿名事件上报 | **v1.9.0 已移除**，不再提供 |
-| GET | `/api/questions/version` | 题库版本查询 | 规划中，未实现 |
+| GET | `/api/questions/version` | 题库版本查询 | 规划中，未实现（见 tasks.md O-11） |
 | GET | `/api/questions/:type` | 题库远程更新 | 远期规划，未实现 |
 
 ### 5.2 事件上报接口
@@ -497,7 +497,7 @@ interface AnalyticsEvent {
   - 判读引擎与题库（scoring / hue-scoring / path-scoring / signal-scoring / advanced-scoring / child-scoring / ishihara / path-field）
   - 存储与档案（storage / profile / export-import）、格式化与文案（format / scoring-text）、分享卡（sharecard）
 - **运行**：`npm test`（vitest run）、`npm run test:watch`、`npm run test:coverage`（@vitest/coverage-v8）
-- **实测覆盖率（2026-11-27 / v1.17.8）**：lines 89.53% / statements 89.53% / branches 84.3% / functions 87.64%，阈值 80 / 80 / 70 / 75 全绿。
+- **实测覆盖率（2026-11-29 / v1.17.8）**：lines 84.67% / statements 84.67% / branches 82.52% / functions 87.09%，阈值 80 / 80 / 70 / 75 全绿。
 - **后续目标**：组件测试未引入；E2E 本地连续三次通过，CI 三次由外部触发验证，不列入本轮任务清单。
 
 ### 7.2 集成 / E2E（已接入，本地三次稳定通过）
@@ -589,11 +589,11 @@ jobs:
 
 > 任务清单见 [tasks.md](./tasks.md)。
 
-## 11. 已知问题与待办（更新于 2026-11-27 / v1.17.8）
+## 11. 已知问题与待办（更新于 2026-11-29 / v1.17.8）
 
 - **已知边界**：组件测试未引入；判读未分型（§6.4）；CI 连续三次运行由外部触发；本地 `next build` 可能受 IDE 安全删除护栏拦截（CI 不受影响）。生产依赖 critical 审计为 0，首页 CTA 与 E2E 断言一致，规范域名已收敛至 `chroma.appti.cn`，内容型文案三语齐全。
 - **待办事项**：唯一来源为 [tasks.md](./tasks.md)。当前活跃项仅 O-10 / O-11 两个产品远景；本文件仅记录架构证据，不维护第二份状态。
-- **验证基线**：17 文件 / 122 例 Vitest 实跑全绿；覆盖率 89.53% lines / 84.3% branches / 87.64% functions；lint、type-check、check:docs、check:openapi 全绿；E2E 本地连续三次 2/2 通过，CI 三次为外部触发验证。
+- **验证基线**：17 文件 / 122 例 Vitest 实跑全绿；覆盖率 84.67% lines / 82.52% branches / 87.09% functions（2026-11-29 实测）；lint、type-check、check:docs、check:openapi 全绿；E2E 2026-11-29 复跑 2/2 通过（此前本地连续三次通过），CI 为外部触发验证。
 
 ## 12. 关键决策记录
 

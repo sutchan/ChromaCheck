@@ -2,6 +2,10 @@
   "name": "chromacheck",
   "version": "1.17.8",
   "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "description": "色辨 ChromaCheck — 在线色觉检测 Web 应用（Next.js 16 + TS + Tailwind）",
   "keywords": [
     "color-blindness",

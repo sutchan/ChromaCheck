@@ -23,7 +23,7 @@
 
 | 依赖 | 版本 / 要求 | 用途 | 必需 |
 |------|-------------|------|------|
-| Node.js | ≥ 18.17，CI 固定 22 LTS（推荐本地 22） | 构建与运行 Next.js | 是 |
+| Node.js | ≥ 20.9（Next.js 16 要求），CI 固定 22 LTS（推荐本地 22） | 构建与运行 Next.js | 是 |
 | npm | 11（仓库已提交 `package-lock.json`） | 依赖安装；`esbuild` 已在 `package.json.allowScripts` 批准 | 是 |
 | Git | 任意现代版本 | 拉取仓库、触发部署 | 是 |
 | Docker / Docker Compose | 20+（仅自托管） | 容器化运行，仓库已提供 `Dockerfile` / `docker-compose.yml` | 否 |
@@ -277,8 +277,8 @@ ufw deny 3000/tcp  # 3000 端口仅内网访问
 |--------|------|------|
 | `NEXT_PUBLIC_GA_ID` | 否 | Google Analytics 4 衡量 ID（`lib/analytics.ts`，置空即停用；仅生产环境加载） |
 | `NEXT_PUBLIC_BUILD_ID` | 否（自动） | 10 位 `yymmddhhmm` 构建号，由 `next.config.mjs` 在**构建时**按构建机本地时间生成并注入，供页脚展示；缺失时回退版本号，无需手工配置 |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | 否 | Google Search Console 站点所有权验证（`app/layout.tsx` 读取；`.env.example` 已列出，CI 静态检查属 O-08 未完成部分） |
-| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | 否 | Bing Webmaster Tools 站点验证（`app/layout.tsx` 读取；`.env.example` 已列出，CI 静态检查属 O-08 未完成部分） |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | 否 | Google Search Console 站点所有权验证（`app/layout.tsx` 读取；`.env.example` 已列出，CI 静态检查由 `npm run check:docs` 覆盖，O-08 已完成） |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | 否 | Bing Webmaster Tools 站点验证（`app/layout.tsx` 读取；`.env.example` 已列出，CI 静态检查由 `npm run check:docs` 覆盖，O-08 已完成） |
 
 ---
 

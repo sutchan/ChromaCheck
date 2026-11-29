@@ -1,8 +1,7 @@
 # 已完成任务归档
 
 > 来源：`./tasks.md`。已完成的条目从任务清单移入本文档，保留目标与实现摘要以便回溯。
-> **最后更新：2026-11-27 16:59**（当前版本 **v1.17.8**）：归档范围覆盖（v1.15.0 起见 §七）
- T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、2026-11-27 首轮任务（§八）及本轮代码 / 验证收口（§九）。未完成任务见 `./tasks.md`（当前任务清单）。
+> **最后更新：2026-11-29（任务治理与全库复核）**（当前版本 **v1.17.8**）：归档范围覆盖 T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、v1.15.0 起见 §七、2026-11-27 两轮任务（§八 / §九）及 2026-11-29 复核（§十一）。未完成任务见 `./tasks.md`（当前任务清单）。
 
 ---
 
@@ -215,7 +214,7 @@
 ### O-03 首页 CTA 与主链路 E2E（P1，已完成）
 - **问题背景**：首页主 CTA 与 E2E 断言路由不一致；用户决策为首页先进入 `/guide`，再由指引页进入 `/test`。
 - **实现**：`components/home/HomeContent.tsx` 的主 CTA 改为 `/guide`，`components/guide/GuideContent.tsx` 的 CTA 指向 `/test`；新增语义 id `#home-start-cta`、`#guide-start-cta`、`#mode-quick-link`；`e2e/main-flow.spec.ts` 按真实状态推进演示题反馈、章末过渡和正式答题，并对客户端导航冷启动抖动做受限重试、收集页面异常；`playwright.config.ts` 使用独立 `.tmp/e2e-results/<runId>` 输出目录。
-- **验收**：本地连续三次 `npm run e2e -- --retries=0` 全通过（2/2），主流程耗时 45.8s / 45.9s / 37.3s，语言切换 `html lang` 回归通过，页面异常收集为空；CI 连续三次为外部触发验证项，不列入本轮未完成任务。覆盖率基线为 17 文件 / 116 例，lines/statements 89.53%、branches 84.3%、functions 87.64%。
+- **验收**：本地连续三次 `npm run e2e -- --retries=0` 全通过（2/2），主流程耗时 45.8s / 45.9s / 37.3s，语言切换 `html lang` 回归通过，页面异常收集为空；CI 连续三次为外部触发验证项，不列入本轮未完成任务。覆盖率基线为 17 文件 / 116 例，lines/statements 89.53%、branches 84.3%、functions 87.64%（v1.17.8 增至 122 例，实测 84.67% / 82.52% / 87.09%，见 §十一）。
 
 ### O-05 内容型文案三语覆盖（P2，已完成）
 - **问题背景**：科普、隐私、儿童图形、信号灯与趣味文案仅有简 / 英，繁体环境回退简体，违反三语词条齐全目标。
@@ -252,3 +251,60 @@
 ## 十、附注：v1.8.1 对抗式审查整改（2026-10-14）
 
 > 非任务清单条目，为 v1.8.1 发布后的审查整改：色相排列判读修正（D-15 不再输出不可达的 protan）、路径追踪重合度算法更名 `pathF1`（实为 F1 非 IoU）并按弧长等距重采样、结果结构 `version` 对齐 1.8.1、隐私政策如实披露当时的第一方上报与 GA4（v1.9.0 后第一方上报已移除） 及未成年人条款、结果文案去除虚假医学确定感。详见 `CHANGELOG.md` §1.8.1。
+
+---
+
+## 十一、2026-11-29 任务治理与全库复核（v1.17.8）
+
+> 本轮为任务文档治理与项目审查，不新增版本；代码基线 v1.17.8（HEAD `14dd312`），工作区改动仅限文档、注释与元数据，无产品代码变更。
+
+### 11.1 任务文档治理结论
+- **迁移动作**：逐条核对 `tasks.md` 与本文档（§一–§九）后确认，O-01 ~ O-09、V-01 ~ V-07 全部已在本文档归档，任务清单中**没有已完成条目残留**，故本轮无条目迁移；`tasks.md` 仅保留 O-10 / O-11。
+- **重复文档核实**：`docs/TASKS.md` 与 `docs/tasks.md` 为同一文件（仅大小写写法不同，3558 字节时期一致），不存在第二份任务清单，未做删除。
+- **任务引用类口径修正（4 处文件、7 处文本；其余审查整改见 11.6）**：
+  1. `SPEC.md §9`：实现状态指针段改为「截至 2026-11-29 仅 O-10 / O-11 保留开放，O-01~O-09 与 V-01~V-07 已完成归档」。
+  2. `ROADMAP.md` O-07：状态改为已落地并归档（§八），界面观感纳入人工检查清单，不再作为代码待办。
+  3. `ROADMAP.md` O-08：改为已完成——`scripts/check-docs.mjs` 比对 `NEXT_PUBLIC_*` 与 `.env.example`，随 `npm run check:docs` 进 CI。
+  4. `DEPLOYMENT.md §5`：两处「CI 静态检查属 O-08 未完成部分」改为「由 `npm run check:docs` 覆盖，O-08 已完成」。
+  5. `TESTING.md` 头部：覆盖率改写为本轮实测值；组件测试「规划中，未落地」改为「当前限制：未落地（按 SPEC §9 登记为非待办限制，不另立清单）」。
+
+### 11.2 v1.17.8 代码修复补记（此前未单独归档）
+- **判读口径**：石原氏错误率只按已作答题目统计；严重度按作答错误率计算；路径追踪与进阶联合两轴均无命中时返回 `type = null`；空标准路径不再产生 NaN。
+- **数据安全**：导入包逐字段白名单校验，拒绝 null 元素、非数组档案与 `__proto__` / `constructor` / `prototype` 等原型污染键；CSV 导出对以 `= + - @` 开头的值加单引号前缀，防公式注入。
+- **路由与交互**：Next 16 `searchParams` 改为 `await`；`?scene=driver` 从指引页经模式选择、石原氏 / 进阶贯通至结果页。
+- **稳定性与可访问性**：IshiharaPlate 动画帧、SignalRunner / ReportActions 定时器补卸载清理；HomeFaq 的 FAQPage JSON-LD 恒为简体；译文不再充当 React key；页面壳与内容组件重复 DOM id 改为 `*-content`，主要容器补 kebab-case id。
+- **回归**：新增 6 例（导入校验、CSV 注入、未答题口径、两轴未分型 ×2 等），基线升至 17 文件 / 122 例；README 技术栈徽章 Next 14 → 16。
+
+### 11.3 本轮验收基线（2026-11-29 实测）
+| 项 | 命令 | 结果 |
+|----|------|------|
+| 类型检查 | `npm run type-check` | 通过（0 错误） |
+| 静态检查 | `npm run lint` | 通过（0 错误、0 告警） |
+| 单元测试 | `npm test` | 17 文件 / 122 例全部通过 |
+| 覆盖率 | `npm run test:coverage` | lines 84.67%、branches 82.52%、functions 87.09%，≥80% 门禁达标 |
+| 生产构建 | `npm run build` | 成功，29 个路由（含 6 篇 SSG 学习文章、动态测试与结果页） |
+| 文档校验 | `npm run check:docs` | 通过：16 文件 / 100 链接 / 14 版本展示位 |
+| OpenAPI 校验 | `npm run check:openapi` | 通过：2 个路径与实现一致 |
+
+### 11.4 环境限制（非仓库缺陷，不登记为任务）
+- `npm audit --omit=dev --audit-level=critical` 在本机失败：当前 registry 为 `registry.npmmirror.com`，不实现 `/-/npm/v1/security/audits/quick`，返回 `[NOT_IMPLEMENTED]`。生产依赖审计以 CI / 平台侧结果为准。
+- Playwright 1.65.1 需要 `chromium_headless_shell-1255`，本机缓存最初仅有 `chromium-1194/1254`，导致首轮 E2E 两例 `Executable doesn't exist`；已重新安装该浏览器后复跑（结论见 11.5）。
+
+### 11.5 端到端测试结论（主链路 + 语言回归）
+- 补齐 `chromium_headless_shell-1255` 后首次复跑：语言切换用例通过，主链路在 `/test` 点击「快速版」后 URL 停在 `/test`；服务端日志显示 `GET /test/ishihara/quick 200` 已返回，判断为 dev 模式冷编译 / hydration 期间首次点击被吞（用例注释已记录该已知现象），非功能缺陷。
+- 再次复跑（同环境、Turbopack 缓存已热）：**2 例全部通过**，主链路 40.2s、语言切换 3.5s，整体 2.2m（含 webServer 编译）。
+- 结论：本地 E2E 通过；CI 使用同一 `playwright.config.ts`（`npm run dev -- -p 3101` + `npm run e2e`）。若后续 CI 再现冷启动吞点击，建议在 `clickAndWaitForUrl` 首次失败后先 `page.reload()` 再重试，或将 webServer 改为 `build` + `start` 以消除按需编译时序（属测试健壮性优化，不单独立任务，观察后再定）。
+
+### 11.6 全库审查发现与整改（2026-11-29）
+| 级别 | 发现 | 处理 |
+|------|------|------|
+| P1 | `README.md`、`DEPLOYMENT.md`、`TROUBLESHOOTING.md` 均写 Node「最低 ≥ 18.17」，而 `next` 包 `engines` 为 `>=20.9.0`，属会误导部署的事实错误 | 三处统一改为「Next.js 16 最低 ≥ 20.9」；`package.json` 补 `engines.node = ">=20.9.0"` |
+| P2 | `ARCHITECTURE.md` §7 / §11 与 `SPEC.md` §3 仍用 v1.17.6 时期覆盖率（89.53% / 84.3% / 87.64%）描述现状 | 改为 2026-11-29 实测 84.67% / 82.52% / 87.09%；`ROADMAP.md` O-03 的历史数字加时点标注 |
+| P2 | `README.md` 写 `playwright.config.ts` baseURL 为 3000，实际为 3101 | 改为 3101 |
+| P2 | `.github/workflows/ci.yml` 头部注释仍称项目为「Next.js 14 应用」 | 改为 Next.js 16.4.6 / React 19（O-01 于 v1.17.6 完成迁移） |
+| P2 | `next.config.mjs` 注释写「旧域名 301」与「v1.14.0」，与 `permanent: true`（308）及当前版本不符 | 注释改为 308 与 v1.17.8 |
+| P2 | `package.json` 缺 `license` 字段，仓库根已有 MIT `LICENSE`，GitHub 侧许可展示不一致 | 补 `"license": "MIT"` |
+| P3（建议，未实施） | CI 未执行 `npm audit`；无 dependabot 配置；E2E 在 dev 冷启动时可能吞首次点击 | 记录于此，待用户决定后另行登记为任务 |
+| — | `app/` 与 `components/` 未发现未登记的 `TODO` / `FIXME`；`npm ls --depth=0` 无 extraneous / missing / invalid | 无需处理 |
+
+**审查总结**：未发现 P0 级缺陷；P1 均为文档与元数据事实偏差（已修），代码侧 `lint` / `type-check` / 122 例单测 / 覆盖率门禁 / 生产构建（29 路由） / 文档与 OpenAPI 校验 / E2E（2/2）全部通过。判读能力边界（未分型、非医学诊断）在 README、SPEC 与结果页保持一致的披露口径。

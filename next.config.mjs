@@ -1,4 +1,4 @@
-// next.config.mjs v1.14.0
+// next.config.mjs v1.17.8
 /** @type {import('next').NextConfig} */
 
 // 构建号：本地构建时间到分钟，结构 yymmddhhmm（2 位年份，共 10 位）；注入 NEXT_PUBLIC_BUILD_ID 供客户端（页脚）读取
@@ -44,7 +44,7 @@ const nextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
-  // 旧域名 301 到规范域名；路径与查询串由 Next 自动保留
+  // 旧域名 308 永久重定向到规范域名（permanent: true 对应 308）；路径与查询串由 Next 自动保留
   async redirects() {
     return LEGACY_HOSTS.map((host) => ({
       source: '/:path*',
