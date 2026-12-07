@@ -1,7 +1,7 @@
 # 贡献指南
 
 > **规范遵循**：本文档为 [../docs/SPEC.md](../docs/SPEC.md) 的子主题分册；若与 SPEC 冲突，以 SPEC 为准。
-> **实现状态**：v1.0–v1.17.8 已实现，§开发环境 的 npm 流程（install / dev / build / start / lint / type-check / test / test:watch / test:coverage）当前可直接使用。
+> **实现状态**：v1.0–v1.18.x 已实现，§开发环境 的 npm 流程（install / dev / build / start / lint / type-check / test / test:watch / test:coverage）当前可直接使用。
 >
 > **分支说明**：当前仓库仅维护 `main`；文中提及的 `develop` 为可选集成分支，若远程不存在请直接从 `main` 切功能分支并向 `main` 提交 PR。
 
@@ -11,7 +11,7 @@
 
 ### 前置要求
 
-- Node.js 22 LTS（CI 固定 Node 22；现行 Next.js 16 要求最低 >= 18.17.0，详见 `package-lock.json` 中 `next.engines`）
+- Node.js 22 LTS（CI 固定 Node 22；现行 Next.js 16 要求最低 >= 20.9，详见 `package-lock.json` 中 `next.engines`）
 - npm >= 9.0.0（或 pnpm / yarn）
 - Git
 

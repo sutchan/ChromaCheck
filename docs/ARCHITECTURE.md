@@ -1,12 +1,12 @@
 # 色辨 ChromaCheck 技术架构文档
 
 > **规范遵循**：本文档为 [SPEC.md](./SPEC.md) 的子主题分册；若与 SPEC 冲突，以 SPEC 为准。
-> **实现状态**：v1.0–v1.18.0 已实现（按 [SPEC.md](./SPEC.md) §0.3 分类清单）；纯前端、无服务端 API 路由。权威总纲见 [SPEC.md](./SPEC.md)，任务清单见 [tasks.md](./tasks.md)。
+> **实现状态**：v1.0–v1.18.1 已实现（按 [SPEC.md](./SPEC.md) §0.3 分类清单）；纯前端、无服务端 API 路由。权威总纲见 [SPEC.md](./SPEC.md)，任务清单见 [tasks.md](./tasks.md)。
 > **原型定位**：`prototype/` 为独立的高保真原型与设计验证参考（含早期 JS 移植源），**非应用运行依赖**；应用源码以 `lib/` 与 `components/` 为准，删除 `prototype/` 不影响构建与运行。
 
 | 项目 | 内容 |
 |------|------|
-| 文档版本 | v1.18.0 |
+| 文档版本 | v1.18.1 |
 | 创建日期 | 2026-09-03 |
 | 技术负责人 | ChromaCheck 团队 |
 
@@ -148,7 +148,7 @@ lib/
 ├── advanced-scoring.ts       # 进阶联合交叉验证判读（v1.3）
 ├── ishihara.ts / path-field.ts  # 点阵生成、CVD 模拟、路径字段
 ├── storage.ts                # 本地存储（safeSet 降级 + 运行时类型守卫）
-├── result-validation.ts      # TestResult / 档案结构白名单（storage 与导入共用，v1.18.0）
+├── result-validation.ts      # TestResult / 档案结构白名单（storage 与导入共用，v1.18.1）
 ├── fun.ts / sharecard.ts / sharecard-canvas.ts / report-canvas.ts  # 趣味与报告 Canvas（v1.4）
 ├── analytics.ts              # GA4 衡量 ID 与上报辅助（v1.5.1）
 ├── license.ts                # 驾照辨色力合规映射（v1.7）
@@ -418,7 +418,7 @@ cc.batch.v1        # 批量检测名单（app/test/batch/page.tsx）
 
 ### 5.1 API 路由列表
 
-> **现状（v1.18.0）**：纯前端应用**无任何服务端 API 路由**，`app/` 下仅 `app/llms.txt/route.ts` 与 `app/llms-full.txt/route.ts` 两个 Route Handler（SEO/GEO 纯文本索引）。下表接口均为 **v1.1+ 规划或历史设计，当前未实现**；访问统计仅由 GA4 `pageview` 上报（`lib/analytics.ts`），不走本站接口。
+> **现状（v1.18.1）**：纯前端应用**无任何服务端 API 路由**，`app/` 下仅 `app/llms.txt/route.ts` 与 `app/llms-full.txt/route.ts` 两个 Route Handler（SEO/GEO 纯文本索引）。下表接口均为 **v1.1+ 规划或历史设计，当前未实现**；访问统计仅由 GA4 `pageview` 上报（`lib/analytics.ts`），不走本站接口。
 
 | 方法 | 路径 | 说明 | 状态 |
 |------|------|------|------|
@@ -498,7 +498,7 @@ interface AnalyticsEvent {
   - 判读引擎与题库（scoring / hue-scoring / path-scoring / signal-scoring / advanced-scoring / child-scoring / ishihara / path-field）
   - 存储与档案（storage / profile / export-import）、格式化与文案（format / scoring-text）、分享卡（sharecard）
 - **运行**：`npm test`（vitest run）、`npm run test:watch`、`npm run test:coverage`（@vitest/coverage-v8）
-- **实测覆盖率（2026-11-29 / v1.18.0）**：lines 84.67% / statements 84.67% / branches 82.52% / functions 87.09%，阈值 80 / 80 / 70 / 75 全绿。
+- **实测覆盖率（2026-11-29 / v1.18.1）**：lines 84.67% / statements 84.67% / branches 82.52% / functions 87.09%，阈值 80 / 80 / 70 / 75 全绿。
 - **后续目标**：组件测试未引入；E2E 本地连续三次通过，CI 三次由外部触发验证，不列入本轮任务清单。
 
 ### 7.2 集成 / E2E（已接入，本地三次稳定通过）
@@ -590,7 +590,7 @@ jobs:
 
 > 任务清单见 [tasks.md](./tasks.md)。
 
-## 11. 已知问题与待办（更新于 2026-11-29 / v1.18.0）
+## 11. 已知问题与待办（更新于 2026-11-29 / v1.18.1）
 
 - **已知边界**：组件测试未引入；判读未分型（§6.4）；CI 连续三次运行由外部触发；本地 `next build` 可能受 IDE 安全删除护栏拦截（CI 不受影响）。生产依赖 critical 审计为 0，首页 CTA 与 E2E 断言一致，规范域名已收敛至 `chroma.appti.cn`，内容型文案三语齐全。
 - **待办事项**：唯一来源为 [tasks.md](./tasks.md)。当前活跃项仅 O-10 / O-11 两个产品远景；本文件仅记录架构证据，不维护第二份状态。

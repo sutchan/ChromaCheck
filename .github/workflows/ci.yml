@@ -89,6 +89,34 @@ jobs:
           if [ ! -s RELEASE_NOTES.md ]; then
             echo "发布 v${VERSION}（详见 CHANGELOG.md）" > RELEASE_NOTES.md
           fi
+          {
+            echo "## 摘要"
+            echo
+            echo "ChromaCheck v${VERSION} 已发布。在线体验：https://chroma.appti.cn"
+            echo
+            echo "## 变更"
+            echo
+            cat RELEASE_NOTES.md
+            echo
+            echo "## 升级"
+            echo
+            echo '```bash'
+            echo "git pull && npm ci && npm run build"
+            echo '```'
+            echo
+            echo "Vercel 会自动部署 main 分支；自托管请按 docs/DEPLOYMENT.md 重新构建。"
+            echo
+            echo "## 验证"
+            echo
+            echo "发布前 CI 已通过：lint、type-check、单元测试与覆盖率、生产构建、文档校验、OpenAPI 校验、E2E。"
+            echo
+            echo "## 链接"
+            echo
+            echo "- 在线体验：https://chroma.appti.cn"
+            echo "- 使用说明：https://github.com/sutchan/ChromaCheck#4-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B"
+            echo "- 变更记录：https://github.com/sutchan/ChromaCheck/blob/main/CHANGELOG.md"
+            echo "- Wiki：https://github.com/sutchan/ChromaCheck/wiki"
+          } > RELEASE_NOTES_FINAL.md
           git tag "${TAG}"
           git push origin "${TAG}"
-          gh release create "${TAG}" --title "v${VERSION}" --notes-file RELEASE_NOTES.md
+          gh release create "${TAG}" --title "v${VERSION}" --notes-file RELEASE_NOTES_FINAL.md

@@ -1,6 +1,6 @@
 {
   "name": "chromacheck",
-  "version": "1.18.0",
+  "version": "1.18.1",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -33,6 +33,7 @@
     "test:coverage": "vitest run --coverage",
     "check:openapi": "node scripts/check-openapi.mjs",
     "check:docs": "node scripts/check-docs.mjs",
+    "check:github-seo": "node scripts/check-github-seo.mjs",
     "e2e": "playwright test"
   },
   "dependencies": {

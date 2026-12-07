@@ -1,8 +1,8 @@
 {
-  "version": "1.18.0",
-  "files": 16,
+  "version": "1.18.1",
+  "files": 17,
   "checked": {
-    "links": 100,
+    "links": 106,
     "versionLines": 14,
     "envKeys": 2
   },

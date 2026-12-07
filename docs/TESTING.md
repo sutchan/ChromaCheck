@@ -1,11 +1,11 @@
 # 色辨 ChromaCheck 测试策略文档
 
 > **规范遵循**：本文档为 [SPEC.md](./SPEC.md) 的子主题分册；若与 SPEC 冲突，以 SPEC 为准。判读引擎测试以 SPEC §6 与 `lib/scoring.ts` 为权威。
-> **实现状态**：v1.18.0（相关实现归档见 [tasks-done.md](./tasks-done.md) §十三）：Vitest 17 文件 128 例（node 环境）；V8 覆盖率 84.21% lines / 84.76% branches / 86.45% functions（2026-11-30 实测，≥80% 门禁达标）；首页 CTA 已收敛至 `/guide`，Playwright 本地连续三次 2/2 通过，CI 三次由外部触发验证；组件测试未落地。判读引擎测试以 SPEC §6 与 `lib/scoring.ts` 为权威。
+> **实现状态**：v1.18.1（相关实现归档见 [tasks-done.md](./tasks-done.md) §十三）：Vitest 17 文件 128 例（node 环境）；V8 覆盖率 84.21% lines / 84.76% branches / 86.45% functions（2026-11-30 实测，≥80% 门禁达标）；首页 CTA 已收敛至 `/guide`，Playwright 本地连续三次 2/2 通过，CI 三次由外部触发验证；组件测试未落地。判读引擎测试以 SPEC §6 与 `lib/scoring.ts` 为权威。
 
 | 项目 | 内容 |
 |------|------|
-| 文档版本 | v1.18.0 |
+| 文档版本 | v1.18.1 |
 | 创建日期 | 2026-09-03 |
 
 ---

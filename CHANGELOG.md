@@ -1,7 +1,20 @@
 # 变更日志
 
 本文件记录 ChromaCheck 的版本变更，遵循 [Keep a Changelog](https://keepachangelog.com/) 规范。
-版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.18.0`）。
+版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.18.1`）。
+
+## [1.18.1] - 2026-12-07
+
+### 文档与 GitHub 页面 SEO / GEO
+
+- README 全量重写为 12 节结构：中英双语简介、能力表、三张界面预览、安装与使用、路由表、判读边界、技术栈、8 条 FAQ、可引用事实表、文档索引、引用格式与社区文件入口。
+- 新增 `CITATION.cff`，GitHub 仓库页可生成标准引用格式；`docs/GITHUB-SEO.md` 记录关键词矩阵、About 配置、社交预览、Wiki、Release 模板、前后对比与效果评估方法。
+- 仓库 About 更新：Description 改为 204 字中英双语；homepage 由 DNS 不可解析的 `chroma.ewuse.com` 修正为 `https://chroma.appti.cn`；Topics 由 10 个扩充至 20 个。
+- 新增 1280×640 社交预览图 `docs/images/github-social-preview.png`（源文件 `docs/social/github-preview.html`），并在 GitHub 仓库设置中上传生效。
+- Wiki 初始化并写入 6 个页面：Home、Getting-Started、Scoring-and-Limits、Architecture、FAQ、Contributing。
+- v1.18.0 Release 说明补齐「摘要 / 变更 / 升级 / 验证 / 链接」五段结构；`.github/workflows/ci.yml` 的 release job 同步该模板，后续版本自动继承。
+- 新增 `scripts/check-github-seo.mjs` 与 `npm run check:github-seo`，只读校验描述、官网、Topics、Wiki、README、Release、社交预览与 `og:description`。
+- 修正 `.github/CONTRIBUTING.md` 的版本区间与 Node 最低版本口径（Next.js 16 最低 >= 20.9）。
 
 ## [1.18.0] - 2026-11-30
 

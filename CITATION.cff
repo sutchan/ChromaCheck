@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use ChromaCheck in research, teaching, or reporting, please cite this repository."
+title: "ChromaCheck (色辨): a browser-based color vision screening web app"
+abstract: >-
+  ChromaCheck is a free, open-source, browser-based color vision screening application.
+  It provides Ishihara-style plate tests, path tracing, D-15 hue arrangement, combined
+  advanced assessment, signal-light recognition, and child-friendly shape tests. The app
+  runs entirely in the browser, requires no account, and stores test results locally;
+  results are for screening reference only and do not replace a medical diagnosis.
+authors:
+  - family-names: "ChromaCheck Contributors"
+    name: "ChromaCheck Contributors"
+    website: "https://github.com/sutchan/ChromaCheck"
+version: "1.18.1"
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/sutchan/ChromaCheck"
+url: "https://chroma.appti.cn"
+keywords:
+  - color vision
+  - color blindness
+  - color vision deficiency
+  - Ishihara test
+  - D-15
+  - accessibility
+  - web application
+  - screening
+  - open source
+type: software

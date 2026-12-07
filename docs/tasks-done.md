@@ -1,7 +1,7 @@
 # 已完成任务归档
 
 > 来源：`./tasks.md`。已完成的条目从任务清单移入本文档，保留目标与实现摘要以便回溯。
-> **最后更新：2026-11-30（任务治理复核：无迁移动作）**（当前版本 **v1.18.0**）：归档范围覆盖 T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、v1.15.0 起见 §七、2026-11-27 两轮任务（§八 / §九）、2026-11-29 复核（§十一）、2026-11-30 提交与 CI 复核（§十二）及 2026-11-30 v1.18.0 代码审查加固（§十三）。2026-11-30 任务治理轮逐条核对 `tasks.md` 无已完成条目，**无新增归档**。未完成任务见 `./tasks.md`（当前任务清单）。
+> **最后更新：2026-11-30（任务治理复核：无迁移动作）**（当前版本 **v1.18.1**）：归档范围覆盖 T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、v1.15.0 起见 §七、2026-11-27 两轮任务（§八 / §九）、2026-11-29 复核（§十一）、2026-11-30 提交与 CI 复核（§十二）及 2026-11-30 v1.18.0 代码审查加固（§十三）。2026-11-30 任务治理轮逐条核对 `tasks.md` 无已完成条目，**无新增归档**。未完成任务见 `./tasks.md`（当前任务清单）。
 
 ---
 
@@ -346,4 +346,48 @@
 - 分享卡用临时 Playwright 脚本构造 localStorage 结果、访问 `/result/smoke-share` 实际导出 PNG 复核：雷达、三轴条、页脚无重叠，占位符已消除。注意 dev server 需用 `localhost` 访问，`127.0.0.1` 会被 Next 跨源策略拦截导致客户端不 hydrate。
 - 版本按 SPEC §8.2 取 **1.18.0**（minor：新增语义 id 与修复，无破坏性），同步 `VERSION` / `package.json` / `package-lock.json` / CHANGELOG 新节 / README 徽章 / 14 份文档版本位；仅修改过的源码文件头注释 bump。
 - 提交 `874db06 fix: 修复判读与存储校验并补齐语义化 id（v1.18.0）`（46 文件，+466 / −239），已推送 `origin/main`（`335e422..874db06`）；GitHub Actions `CI` run 46286448118 结论 **success**；`release` job 未触发，未新增 tag / Release。
+
+## 十四、2026-12-07 v1.18.1 GitHub 页面 SEO / GEO 优化
+
+> 本轮任务来自 `tasks.md` G-01 ~ G-08，全部完成后整体归档；`tasks.md` 已移除已完成条目，仅保留 O-10 / O-11 两项 P3 阻塞远景。
+
+### 14.1 仓库元信息与社交预览
+
+- **Description**：由 53 字纯中文改为 204 字中英双语，覆盖「在线色觉 / 色盲 / 色弱 / 石原氏 / 路径追踪 / D-15 / 免费开源 / 无需注册 / 本地数据」与 `color blindness test`、`color vision deficiency screening`、`Ishihara` 等英文检索词；首次 PowerShell PATCH 出现中文乱码，改用 Node UTF-8 JSON 重写并回读确认。
+- **Homepage**：由不可解析的 `https://chroma.ewuse.com` 改为站点 canonical `https://chroma.appti.cn`（实测 HTTP 200，与 `lib/site.ts` 的 `SITE_URL` 一致）。
+- **Topics**：由 10 个扩展到 20 个，新增 `color-blindness`、`color-vision-deficiency`、`deuteranopia`、`tritanopia`、`vision-screening`、`color-blindness-test`、`d15`、`ishihara-test`、`privacy-first`、`nextjs` 等。
+- **社交预览**：新增 `docs/social/github-preview.html`（1280×640 深色品牌卡），用 Playwright 生成 `docs/images/github-social-preview.png`（1280×640，343,724 bytes），经 GitHub Settings → Social preview 上传；页面 `og:image` 已由默认 `opengraph.githubassets.com` 切换为 `repository-images.githubusercontent.com/1356525382/208d3c4c-0f55-4b2c-a002-9b2e4445fc24`。
+
+### 14.2 README、引用与社区文件
+
+- **README 重写**：249 行、12 个编号小节 + 目录，含中英简介、核心功能表、三张实机截图、快速开始、路由表、判读边界、技术栈、8 条 FAQ、项目事实表（供搜索引擎与 AI 引用）、文档索引、Citation、贡献 / 安全 / 许可。
+- **CITATION.cff**：新增，`version: 1.18.1`、`date-released: 2026-12-07`，GitHub 仓库页可生成标准引用。
+- **社区文件**：确认 `.github/CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`SUPPORT.md`、PR / Issue 模板齐全；CONTRIBUTING 头部版本区间更新为 `v1.0–v1.18.x`，Node 最低版本改为 `>= 20.9`。
+- **许可证**：维持 MIT（`LICENSE`，Copyright (c) 2026 ChromaCheck Contributors），与 `package.json` 一致。
+
+### 14.3 Wiki、Release 与 CI
+
+- **Wiki 初始化**：通过 GitHub 网页创建首页 `Home`，再克隆 `ChromaCheck.wiki.git` 批量写入 `Getting-Started`、`Scoring-and-Limits`、`Architecture`、`FAQ`、`Contributing` 与 `_Sidebar`；`/wiki` 不再 302 回仓库首页，首页渲染 `wiki-body`。源文件保留在仓库 `wiki/`，便于后续同步。
+- **Release 说明**：`v1.18.0` body 由 CHANGELOG 原文改为五段式（摘要 / 变更 / 升级 / 验证 / 链接），2183 字符，含官网链接。
+- **CI 模板**：`.github/workflows/ci.yml` 的 release job 增加五段式 notes 生成，写入 `RELEASE_NOTES_FINAL.md` 后发布；YAML 经 `yaml` 解析校验通过。
+
+### 14.4 审计脚本与效果评估
+
+- 新增 `scripts/check-github-seo.mjs`（`npm run check:github-seo`），只读公开 REST / HTML，校验 16 项：仓库名、描述长度与中英关键词、homepage、License、Topics 数量与核心词、Wiki 启用与首页内容、README 结构、README 双语关键词、最新 Release 与结构化小节、Release 官网链接、`og:image`、`og:description`。
+- 脚本为 Node fetch 增加 25s 超时与 3 次退避重试；本机需 `HTTPS_PROXY` + `node --use-env-proxy` 才能访问 `github.com` HTML，API 域名可直连。
+- **优化前后对比**：Topics 10 → 20；描述 53 字纯中文 → 204 字中英双语；Wiki 0 页 → 6 页；`og:image` 默认图 → 自定义 1280×640；README 175 行 13 个 H2 → 249 行 12 个编号小节 + 目录 + FAQ + 事实表 + Citation；Release 1666 字符 CHANGELOG 原文 → 2183 字符五段式。
+- **评估口径**：推送前审计 14/16 通过（README 两项因远端仍是旧版失败）；推送后应 16/16。GitHub 搜索侧记录 `topic:color-blindness-test` 排名、`color vision deficiency in:description` / `color blind test in:description` 是否进入前 20，30 / 60 天后用同一查询复测；流量侧观察仓库 Traffic → Referring sites / Popular content 与官网来源。
+
+### 14.5 版本与文档同步
+
+- 版本按 SPEC §8.2 取 **1.18.1**（patch：文档、元信息与工具，无运行时行为变更）；同步 `VERSION`、`package.json`、`package-lock.json`、`CITATION.cff`、README、`docs/API.md` 示例与 13 份文档版本位。
+- 新增 `docs/GITHUB-SEO.md`（关键词矩阵、About、README、社区文件、社交预览、Wiki、Release 模板、页面元信息、前后对比、效果评估、维护清单、风险边界）；`docs/SPEC.md` 文档清单由 16 份改为 17 份。
+- `CHANGELOG.md` 新增 `[1.18.1] - 2026-12-07`；`docs/tasks.md` 与本文档同步：G-01 ~ G-08 全部归档，`tasks.md` 仅保留 P3 阻塞项。
+
+### 14.6 验证
+
+- `npm run check:docs`：17 文件 / 106 链接 / 14 版本展示位通过。
+- `node --check scripts/check-github-seo.mjs` 通过；`yaml.parse(.github/workflows/ci.yml)` 通过。
+- GitHub 侧实测：description / homepage / 20 Topics 已生效；社交预览缩略图与 `og:image` 已生效；Wiki 6 页可访问；`v1.18.0` Release 已为五段式。
+- 待推送项：README、CITATION、`docs/GITHUB-SEO.md`、`wiki/` 源文件、脚本与版本改动；推送后复跑审计并记录 CI 结果。
 
