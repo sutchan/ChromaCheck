@@ -142,12 +142,14 @@ GitHub 仓库页的 `<title>` 与 `og:description` 由仓库名 + Description �
 | Description | 53 字，纯中文，无英文检索词 | 204 字，中英双语 | REST `GET /repos/sutchan/ChromaCheck` |
 | Website | `https://chroma.ewuse.com`（DNS 不可解析） | `https://chroma.appti.cn`（HTTP 200） | REST + `Invoke-WebRequest` |
 | Topics | 10 个 | 20 个，含 8 个核心词 | REST `GET /repos/.../topics` |
-| README | 175 行、13 个 H2、无目录/FAQ/事实表 | 249 行、12 节、目录 + 8 条 FAQ + 事实表 + 引用 | `README.md` 行数与标题统计 |
+| README | 175 行、13 个 H2、无目录/FAQ/事实表 | 199 行、12 个编号小节 + 目录 + FAQ + 事实表 + 引用 | `README.md` 行数与标题统计 |
 | 社交预览 | GitHub 默认生成图 | 自定义 1280×640 PNG | 页面 `og:image` 域名 |
 | Wiki | 未初始化，`/wiki` 302 回仓库首页 | 6 个页面 | `git ls-remote ...wiki.git` + `/wiki/Home` |
 | Release 说明 | 1666 字符 CHANGELOG 原文 | 五段式结构化说明 | REST `GET /releases/latest` |
 | 社区文件 | 已齐全 | 保留并修正版本口径 | `.github/` 目录 |
 | 组合词检索 | `topic:color-blindness-test` 无结果 | 1 条结果，本项目第 1 | GitHub Search API |
+| 细分主题检索 | `topic:vision-screening` 未覆盖 | 3 条结果，本项目第 3 | GitHub Search API |
+| 描述词检索 | `color vision deficiency in:description` 前 20 未命中 | 共 209 条，仍未进前 20（受 stars / 活跃度影响） | GitHub Search API |
 
 ## 11. 效果评估方式
 

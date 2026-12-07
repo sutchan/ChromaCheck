@@ -360,7 +360,7 @@
 
 ### 14.2 README、引用与社区文件
 
-- **README 重写**：249 行、12 个编号小节 + 目录，含中英简介、核心功能表、三张实机截图、快速开始、路由表、判读边界、技术栈、8 条 FAQ、项目事实表（供搜索引擎与 AI 引用）、文档索引、Citation、贡献 / 安全 / 许可。
+- **README 重写**：199 行、12 个编号小节 + 目录，含中英简介、核心功能表、三张实机截图、快速开始、路由表、判读边界、技术栈、8 条 FAQ、项目事实表（供搜索引擎与 AI 引用）、文档索引、Citation、贡献 / 安全 / 许可。
 - **CITATION.cff**：新增，`version: 1.18.1`、`date-released: 2026-12-07`，GitHub 仓库页可生成标准引用。
 - **社区文件**：确认 `.github/CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`SUPPORT.md`、PR / Issue 模板齐全；CONTRIBUTING 头部版本区间更新为 `v1.0–v1.18.x`，Node 最低版本改为 `>= 20.9`。
 - **许可证**：维持 MIT（`LICENSE`，Copyright (c) 2026 ChromaCheck Contributors），与 `package.json` 一致。
@@ -375,7 +375,7 @@
 
 - 新增 `scripts/check-github-seo.mjs`（`npm run check:github-seo`），只读公开 REST / HTML，校验 16 项：仓库名、描述长度与中英关键词、homepage、License、Topics 数量与核心词、Wiki 启用与首页内容、README 结构、README 双语关键词、最新 Release 与结构化小节、Release 官网链接、`og:image`、`og:description`。
 - 脚本为 Node fetch 增加 25s 超时与 3 次退避重试；本机需 `HTTPS_PROXY` + `node --use-env-proxy` 才能访问 `github.com` HTML，API 域名可直连。
-- **优化前后对比**：Topics 10 → 20；描述 53 字纯中文 → 204 字中英双语；Wiki 0 页 → 6 页；`og:image` 默认图 → 自定义 1280×640；README 175 行 13 个 H2 → 249 行 12 个编号小节 + 目录 + FAQ + 事实表 + Citation；Release 1666 字符 CHANGELOG 原文 → 2183 字符五段式。
+- **优化前后对比**：Topics 10 → 20；描述 53 字纯中文 → 204 字中英双语；Wiki 0 页 → 6 页；`og:image` 默认图 → 自定义 1280×640；README 175 行 13 个 H2 → 199 行 12 个编号小节 + 目录 + FAQ + 事实表 + Citation；Release 1666 字符 CHANGELOG 原文 → 2183 字符五段式。
 - **评估口径**：推送前审计 14/16 通过（README 两项因远端仍是旧版失败）；推送后应 16/16。GitHub 搜索侧记录 `topic:color-blindness-test` 排名、`color vision deficiency in:description` / `color blind test in:description` 是否进入前 20，30 / 60 天后用同一查询复测；流量侧观察仓库 Traffic → Referring sites / Popular content 与官网来源。
 
 ### 14.5 版本与文档同步
