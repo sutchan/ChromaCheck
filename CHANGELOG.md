@@ -15,6 +15,7 @@
 - v1.18.0 Release 说明补齐「摘要 / 变更 / 升级 / 验证 / 链接」五段结构；`.github/workflows/ci.yml` 的 release job 同步该模板，后续版本自动继承。
 - 新增 `scripts/check-github-seo.mjs` 与 `npm run check:github-seo`，只读校验描述、官网、Topics、Wiki、README、Release、社交预览与 `og:description`。
 - 修正 `.github/CONTRIBUTING.md` 的版本区间与 Node 最低版本口径（Next.js 16 最低 >= 20.9）。
+- 验证：`check:docs` 17 文件 / 106 链接 / 14 版本展示位通过，`lint`、`type-check` 通过，`check:github-seo` 16/16 通过；CI run 47869496921 success，自动发布 `v1.18.1`。
 
 ## [1.18.0] - 2026-11-30
 

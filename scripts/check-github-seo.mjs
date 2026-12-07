@@ -1,8 +1,9 @@
 // scripts/check-github-seo.mjs — GitHub 仓库页面 SEO / GEO 可验证审计
 // chromacheck v1.18.1
 // 用法：node scripts/check-github-seo.mjs
+// 可选设置 GITHUB_TOKEN 以提高 API 限额；未设置时使用匿名公开 API。
 // 产物写入 reports/github-seo.json；存在失败项时退出码为 1。
-// 仅使用公开 GitHub REST API 与仓库页 HTML，不需要 Token，不修改任何远端状态。
+// 仅使用公开 GitHub REST API 与仓库页 HTML，不修改任何远端状态。
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +12,12 @@ const OWNER = 'sutchan';
 const REPO = 'ChromaCheck';
 const SITE = 'https://chroma.appti.cn';
 const ROOT = process.cwd();
+const TOKEN = process.env.GITHUB_TOKEN;
+const API_HEADERS = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'chromacheck-seo-audit',
+  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+};
 
 const REQUIRED_TOPICS = [
   'color-blindness-test',
@@ -53,9 +60,7 @@ async function request(url, options = {}, attempts = 3) {
 }
 
 async function getJson(url) {
-  const res = await request(url, {
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'chromacheck-seo-audit' },
-  });
+  const res = await request(url, { headers: API_HEADERS });
   if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
   return res.json();
 }

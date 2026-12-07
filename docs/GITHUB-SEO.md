@@ -157,7 +157,7 @@ GitHub 仓库页的 `<title>` 与 `og:description` 由仓库名 + Description �
 npm run check:github-seo
 ```
 
-脚本只读公开 API 与页面 HTML，检查仓库名、描述长度与中英文关键词、官网、许可证、Topics 数量与核心词、Wiki 初始化、README 结构、Release 结构、社交预览与 `og:description`，结果写入 `reports/github-seo.json`，任一失败退出码为 1。
+脚本只读公开 API 与页面 HTML，检查仓库名、描述长度与中英文关键词、官网、许可证、Topics 数量与核心词、Wiki 初始化、README 结构、Release 结构、社交预览与 `og:description`，结果写入 `reports/github-seo.json`，任一失败退出码为 1。可选设置 `GITHUB_TOKEN` 提高 API 限额；本机访问 `github.com` HTML 需系统代理（`HTTPS_PROXY` + `node --use-env-proxy`）。
 
 ### 11.2 检索可见性
 

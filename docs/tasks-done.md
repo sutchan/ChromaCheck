@@ -389,5 +389,7 @@
 - `npm run check:docs`：17 文件 / 106 链接 / 14 版本展示位通过。
 - `node --check scripts/check-github-seo.mjs` 通过；`yaml.parse(.github/workflows/ci.yml)` 通过。
 - GitHub 侧实测：description / homepage / 20 Topics 已生效；社交预览缩略图与 `og:image` 已生效；Wiki 6 页可访问；`v1.18.0` Release 已为五段式。
-- 待推送项：README、CITATION、`docs/GITHUB-SEO.md`、`wiki/` 源文件、脚本与版本改动；推送后复跑审计并记录 CI 结果。
+- 提交 `2217d75 docs: 完成 GitHub 仓库 SEO/GEO 优化（v1.18.1）` 已推送 `origin/main`（`475aced..2217d75`）；GitHub Actions `CI` run [47869496921](https://github.com/sutchan/ChromaCheck/actions/runs/47869496921) 结论 **success**，release job 自动创建 `v1.18.1`（published 2026-12-07T16:43:04Z，body 1377 字符，五段式）。
+- 推送后 `check:github-seo` 复跑 **16/16 通过**；`check:docs` 17 文件 / 106 链接 / 14 版本展示位通过；`lint`、`type-check` 通过。
+- 本地访问 `github.com` HTML 需系统代理；脚本已支持 `GITHUB_TOKEN` 提高 API 限额，未设置时仍可匿名运行（可能遇到 403 限流）。
 
