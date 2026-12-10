@@ -1,6 +1,6 @@
 # ChromaCheck 项目记忆索引
 
-> 最后核对：2026-11-27 · 核对版本：**v1.17.8**（实查 `VERSION` / `package.json` / `package-lock.json` 一致）
+> 最后核对：2026-12-10 · 核对版本：**v1.19.0**（实查 `VERSION` / `package.json` / `package-lock.json` 一致）
 > 权威规范：`docs/SPEC.md`（项目总纲）；本目录记录**决策背景与工程约束**，不重复规范条文。
 > 可信度标记：`[现行]` 已由代码或 SPEC 核对 · `[指示]` 来自用户明确要求 · `[历史]` 当时快照，勿当现状 · `[待核]` 需复核。
 
@@ -10,8 +10,8 @@
 |------|----------|-------------|
 | 定位 | 纯前端色觉筛查工具，筛查与科普，**非医疗诊断**；无账号、无 PII 上传、无服务端状态 | `[现行]` `docs/SPEC.md` §1 / §7 |
 | 技术栈 | Next.js 16.4.6 App Router + React 19 + TS strict + Tailwind 3；报告 Canvas PNG + `window.print()` PDF；图表内联 SVG | `[现行]` `SPEC.md` §2 |
-| 版本 | 单一来源 `VERSION` / `package.json` / `package-lock.json`，当前 `1.17.8`；每次改动 bump 最小版本，仅被改文件头注释更新 | `[现行]` `SPEC.md` §8.2 |
-| 质量门禁 | Vitest 17 文件 122 例（node 环境）；覆盖率 89.53% lines / 84.3% branches / 87.64% functions；E2E 本地连续三次通过；CI Node 22 + checkout/setup-node v5 + `npm ci`，含 OpenAPI / 文档 / coverage / E2E 步骤；组件测试未引入 | `[现行]` `SPEC.md` §8.4 |
+| 版本 | 单一来源 `VERSION` / `package.json` / `package-lock.json`，当前 `1.19.0`；每次改动 bump 最小版本，仅被改文件头注释更新 | `[现行]` `SPEC.md` §8.2 |
+| 质量门禁 | Vitest 18 文件 140 例（node 环境）；2026-11-30 实测覆盖率 84.21% lines / 84.76% branches / 86.45% functions；E2E 本地连续三次通过；CI Node 22 + checkout/setup-node v5 + `npm ci`，含 OpenAPI / 文档 / coverage / E2E 步骤；站点 SEO 实测 `check:seo` 目前只在本地跑（未进 CI）；组件测试未引入 | `[现行]` `SPEC.md` §8.4 |
 | 存储 | 7 个扁平 `localStorage` 键（settings/results/progress/lang/profiles/activeProfile/batch），无聚合对象；核心键走 `safeSet` 降级 | `[现行]` `SPEC.md` §5.4 |
 | 路由 | 唯一现存 Route Handler 为 `llms.txt` / `llms-full.txt`；`/api/*` 均未实现或已删除 | `[现行]` `SPEC.md` §2.3 |
 | 判读边界 | 题库降级为消失型，`type` 恒为 `null`；**不得宣称可区分红/绿/蓝黄类型** | `[现行]` `SPEC.md` §6.4 |
@@ -22,7 +22,8 @@
 
 | 主题 | 记忆文件 | 时效 | 可信度 | 一句话结论 |
 |------|----------|------|--------|------------|
-| 当前状态（版本 / 门禁 / 决策） | [current-state-2026-11-27.md](current-state-2026-11-27.md) | 2026-11-27 / v1.17.8 | `[现行]` | README / 架构 / API / 记忆一致性入口；含已知问题与待办链接 |
+| 当前状态（版本 / 门禁 / 决策） | [current-state-2026-11-27.md](current-state-2026-11-27.md) | 2026-11-27 / v1.17.8 | `[历史]` 版本与门禁数已过期，以本文件与 SPEC 为准 | README / 架构 / API / 记忆一致性入口；含已知问题与待办链接 |
+| 站点 SEO / GEO 重构（v1.19.0） | [seo-2026-12-10.md](seo-2026-12-10.md) | 2026-12-10 / v1.19.0 | `[现行]` | 两级 SEO 数据源、可见面包屑 + 页面级 schema、FAQ 服务端渲染、`SITE_CONTENT_UPDATED` 语义、`check:seo` 实测链 |
 | 页脚版本 / 构建号 | [footer_version_build.md](footer_version_build.md) | 2026-11-27 复核 / v1.17.5 | `[指示]` `[现行]` | `V{ver}· build {10位yymmddhhmm}`，只在页脚，页眉禁版本号 |
 | 审查与修复要点（2026-11-27 / v1.17.8） | [review-2026-11-27.md](review-2026-11-27.md) | 2026-11-27 | `[现行]` | Next 16 searchParams 须 await、判读错误率/未分型口径、导入校验与 CSV 注入防护 |
 | 审查与修复要点（2026-11-05） | [review-2026-11-05.md](review-2026-11-05.md) | 2026-11-22 校正 | `[历史]` 部分条目已失效，见文件内标注 | JSON-LD `safeJson()` 转义勿删；Canvas 不可单测 |
