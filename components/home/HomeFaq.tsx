@@ -1,12 +1,11 @@
-// components/home/HomeFaq.tsx — 首页常见问题（双栏布局 + 可访问手风琴 + FAQPage 结构化数据）
-// chromacheck v1.17.8
+// components/home/HomeFaq.tsx — 首页常见问题（双栏布局 + 可访问手风琴）
+// chromacheck v1.19.0
 'use client';
 
 import React, { useCallback, useMemo, useState } from 'react';
-import { JsonLd } from '@/components/seo/JsonLd';
 import { Icon } from '@/components/common/Icon';
 import { useLang } from '@/components/layout/LangProvider';
-import { t as translate, type DictKey } from '@/lib/i18n';
+import type { DictKey } from '@/lib/i18n';
 
 /** FAQ 问答键对：文案在 lib/i18n 的 zh / zh-TW / en FAQ 字典中三语对齐 */
 const QA_KEYS: Array<{ q: DictKey; a: DictKey }> = [
@@ -30,20 +29,6 @@ export function HomeFaq() {
   const [openIndexes, setOpenIndexes] = useState<number[]>([0]);
 
   const faqs = useMemo(() => QA_KEYS.map((k) => ({ q: t(k.q), a: t(k.a) })), [t]);
-
-  // SPEC §8.7：结构化数据恒为简体中文，不随客户端界面语言切换（SEO / GEO 口径稳定）
-  const faqLd = useMemo(
-    () => ({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: QA_KEYS.map((k) => ({
-        '@type': 'Question',
-        name: translate('zh', k.q),
-        acceptedAnswer: { '@type': 'Answer', text: translate('zh', k.a) },
-      })),
-    }),
-    [],
-  );
 
   const toggle = useCallback((index: number) => {
     setOpenIndexes((prev) =>
@@ -98,8 +83,6 @@ export function HomeFaq() {
           })}
         </div>
       </div>
-
-      <JsonLd data={faqLd} />
     </section>
   );
 }

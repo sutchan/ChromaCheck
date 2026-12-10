@@ -1,10 +1,20 @@
 // app/page.tsx — 首页
-// chromacheck v1.17.8
+// chromacheck v1.19.0
 import React from 'react';
+import type { Metadata } from 'next';
 import { CvdSimulator } from '@/components/home/CvdSimulator';
 import { HomeFaq } from '@/components/home/HomeFaq';
 import { HomeContent } from '@/components/home/HomeContent';
+import { FaqSchema } from '@/components/seo/FaqSchema';
+import { PageSchema } from '@/components/seo/PageSchema';
 import { SITE_FACTS } from '@/lib/seo-routes';
+import { pageMetadata } from '@/lib/page-metadata';
+
+export const metadata: Metadata = {
+  ...pageMetadata('/'),
+  // 首页使用绝对标题，避免模板后缀重复品牌词
+  title: { absolute: '在线色觉筛查与色盲色弱自测 · 色辨 ChromaCheck' },
+};
 
 export default function HomePage() {
   return (
@@ -27,8 +37,11 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* 常见问题（含 FAQPage 结构化数据） */}
+      {/* 常见问题：视觉手风琴为客户端组件，FAQPage 结构化数据由服务端输出 */}
       <HomeFaq />
+
+      <PageSchema path="/" />
+      <FaqSchema />
     </div>
   );
 }

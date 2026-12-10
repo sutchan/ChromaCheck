@@ -1,6 +1,6 @@
 <!-- ./SPEC.md v1.18.1 — ChromaCheck 项目规范总纲（单一事实来源） -->
 <!-- 权威顺序：全局用户规则 > 本 SPEC > 各分册 > prototype/ 设计参考；冲突时按此顺序取舍 -->
-<!-- 实现状态：Next.js 16 应用已落地——石原氏检测（38 板）、路径追踪、色相排列 D15、进阶联合、信号灯专项、趣味包、结果/历史/科普/隐私、首页 FAQ 双栏（12 条）、GA4、SEO/GEO、Vitest（17 文件 128 例）；原型仅作设计验证参考。当前版本 v1.18.1。 -->
+<!-- 实现状态：Next.js 16 应用已落地——石原氏检测（38 板）、路径追踪、色相排列 D15、进阶联合、信号灯专项、趣味包、结果/历史/科普/隐私、首页 FAQ 双栏（12 条）、GA4、SEO/GEO、Vitest（18 文件 140 例）；原型仅作设计验证参考。当前版本 v1.19.0。 -->
 
 # 色辨 ChromaCheck 项目规范（SPEC）
 
@@ -18,7 +18,7 @@
 | L2 | `docs/` 各分册、`.github/CONTRIBUTING.md` | 对应子主题 | 不得与 L1 冲突；冲突即修订分册 |
 | L3 | `prototype/`（4 页 HTML + 经典全局脚本） | 设计验证与视觉参考 | 判读/绘制以 `app/` `lib/` 为准；脚本豁免 200 行拆分 |
 
-### 0.2 文档清单（17 份，1 总纲 + 16 分册，v1.18.1 标准化）
+### 0.2 文档清单（18 份，1 总纲 + 17 分册，v1.19.0 标准化）
 
 | 文档 | 角色 | 权威领域 |
 |------|------|----------|
@@ -37,17 +37,18 @@
 | `./PRIVACY.md` | 隐私分册 | 数据收集、合规、免责声明 |
 | `./ROADMAP.md` | 路线图分册 | 历史版本规划、优化建议与未来展望 |
 | `./GITHUB-SEO.md` | GitHub 页面 SEO / GEO 方案 | 仓库元信息、README 结构、社交预览、Wiki、Release 模板与效果评估 |
+| `./SEO-GEO.md` | 站点 SEO / GEO 方案（v1.19.0） | 逐页 title/description/关键词矩阵、URL 与 H1–H6、内链、结构化数据、GEO 可引用结构、性能与可访问性、优化前后对比与验证方法 |
 | `./tasks.md` | 任务清单（**单一来源**） | 未完成项、待验证细节、优化项，按优先级排序 |
 | `./tasks-done.md` | 已完成任务归档 | 历史任务收口记录 |
 | `.github/CONTRIBUTING.md` | 贡献约定（位于 `.github/`） | 分支、提交、发版流程 |
 
-### 0.3 实现状态（截至 v1.18.1，按模块分类）
+### 0.3 实现状态（截至 v1.19.0，按模块分类）
 
 - **检测范式**：石原氏（`quick` 10 题 / `standard` 38 题，v1.5 补齐 38 板）、路径追踪（v1.1）、色相排列 D15（v1.2）、进阶联合（v1.3）、信号灯辨识（v1.7，独立于 `TestMode`）、儿童图形（v1.7.9）、批量检测。
 - **体验与内容**：结果页五视角、历史多档案 + 导出导入、科普与隐私页、首页 FAQ 双栏 12 条（v1.13.2）、趣味体验包（v1.4）、断点续测、驾驶场景专项（v1.7.0）。
 - **工程与合规**：三语 i18n（v1.15.0，简中 > 繁中 > 英文）、判读类型未分型收敛（v1.15.1）、GitHub Releases 自动发布（v1.16.0）、页脚版本 + 构建号（v1.14.0）、安全响应头（v1.7.6）。
-- **SEO / GEO（v1.17.0）**：`lib/seo-routes.ts` 单一路由源、`llms.txt` / `llms-full.txt`、站点级结构化数据、静态 PNG 社交图、`safeJson()` 转义修复、回归测试。
-- **质量**：Vitest 17 文件 128 例（node 环境）；V8 覆盖率 84.21% lines / 84.76% branches / 86.45% functions 达标（2026-11-30 实测）；Playwright 2026-11-30 复跑 2/2 通过（此前本地连续三次稳定通过），CI 为外部触发验证项；组件测试未落地。
+- **SEO / GEO（v1.17.0 起，v1.19.0 重构）**：`lib/seo-pages.ts` 为逐页 SEO 单一来源（12 静态页 + 6 文章，含唯一主关键词与面包屑）；`lib/seo-routes.ts` 由其派生；`llms.txt` / `llms-full.txt`；站点级 + 页面级（WebPage / CollectionPage / ItemList）结构化数据；服务端 FAQPage；可见面包屑；静态 PNG 社交图；`safeJson()` 转义；`npm run check:seo` 实测门禁。
+- **质量**：Vitest 18 文件 140 例（node 环境）；2026-11-30 实测 V8 覆盖率 84.21% lines / 84.76% branches / 86.45% functions 达标；Playwright 2026-11-30 复跑 2/2 通过（此前本地连续三次稳定通过），CI 为外部触发验证项；组件测试未落地。
 - **边界**：纯前端、无服务端 API 路由（仅 `app/llms.txt/route.ts`、`app/llms-full.txt/route.ts` 两个 Route Handler）、无账号、无 PII 上传、仅 GA4 匿名统计。
 
 ## 1. 产品定位与功能范围
@@ -329,7 +330,7 @@ clamp(confidence, 0, 100)
 
 ### 8.3 文档结构与维护
 
-17 份文档（1 总纲 + 16 分册，见 §0.2，v1.18.1 标准化）；`.md` 文档不拆分，即使超过 200 行亦保持完整连贯。
+`docs/` 共 18 份文档（1 总纲 + 17 分册，见 §0.2）；`.md` 文档不拆分，即使超过 200 行亦保持完整连贯。
 
 **文件命名规范**
 - 分册统一 `UPPER-KEBAB-CASE.md`：主题词大写、多词用单个连字符，如 `DATA-SPEC.md`、`USER-GUIDE.md`、`TROUBLESHOOTING.md`；不用空格、下划线、中文或数字前缀。
@@ -373,19 +374,23 @@ clamp(confidence, 0, 100)
 - 版本取 `VERSION`（`v{VERSION}` 作 tag 与标题），三源一致，workflow 不硬编码版本号；同名 tag 已存在则跳过（幂等）。
 - release notes 从 `CHANGELOG.md` 当前版本节提取，空则回退占位；tag 指向全绿 commit；权限仅 `contents: write`，使用内置 `github.token`。部署由 Vercel 独立承接。
 
-### 8.7 SEO / GEO 规范（v1.17.0 起）
-- **路由单一数据源**：`lib/seo-routes.ts` 的 `SEO_ROUTES` 是全部可索引 URL 唯一清单；`sitemap.ts` / `llms.txt` / `llms-full.txt` / `robots.ts` 均由此派生。新页面须先登记；私有页（`/result/`、`/history/`、`/test/batch/`、`/offline`）不登记且 noindex。
-- **sitemap**：`lastModified` 取 `SITE_UPDATED`（内容审阅日期），**禁止用构建时间**；该常量同时用于 `llms*.txt`、`app/learn/[slug]` 的 Article 日期与隐私页「最后更新」，非仅隐私页。
-- **metadata 与社交图**：根布局统一 `metadataBase` / 模板 / robots / OG / twitter；社交图必须为静态 PNG（`public/og-default.png`，1200×630），禁用 SVG 与运行时图像生成。站点验证令牌仅由 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` 注入（另 `NEXT_PUBLIC_GA_ID` 为统计 ID；`NEXT_PUBLIC_BUILD_ID` 由构建注入）。
-- **结构化数据**：根布局 WebApplication + WebSite + Organization 以 `@id` 互链；首页 FAQPage、科普 Article + BreadcrumbList、栏目页 BreadcrumbList；`components/seo/JsonLd.tsx` 的 `safeJson()` 必须转义 `< > &` 与 U+2028/U+2029（v1.17.0 修复历史 no-op）。
-- **GEO 资产**：`/llms.txt` 主索引、`/llms-full.txt` 全文索引，均 `force-static`、`text/plain; charset=utf-8`，在 `<head>` 与根 `other` 声明；`SITE_FACTS` 为关键事实唯一来源。
-- **AI 抓取与边界**：`robots.ts` 显式放行 GPTBot / CCBot / ClaudeBot / PerplexityBot / Google-Extended / Applebot-Extended，私有路径 disallow；无语言化 URL 故不输出 hreflang；验证令牌与域名由部署方确认。
-- `lib/seo.test.ts` 对 URL 集合、事实文案、robots 与 `safeJson` 做回归断言。
+### 8.7 SEO / GEO 规范（v1.17.0 起，v1.19.0 重构）
+- **两级单一数据源**：`lib/seo-pages.ts` 的 `PAGE_SEO` 是逐页 SEO 唯一来源（path / title / description / keywords / primaryKeyword / breadcrumb / schema / updated）；`lib/seo-routes.ts` 的 `SEO_ROUTES` 由其派生，供 `sitemap.ts` / `llms.txt` / `llms-full.txt` 使用。新页面须先在 `PAGE_SEO` 登记；私有页（`/result/`、`/history/`、`/test/batch/`、`/offline`）不登记且 noindex。
+- **逐页唯一性**：每页 title 与 `primaryKeyword` 全局唯一，避免关键词蚕食；description 50–160 字且含主关键词（文章页可含任一关键词）。`lib/seo-pages.test.ts` 对该不变量做回归断言。
+- **metadata 生成**：页面统一调用 `pageMetadata(path)`（`lib/page-metadata.ts`）生成 title / description / keywords / canonical / OG / twitter，禁止逐页手写 canonical 与 OG 导致口径漂移。
+- **sitemap**：`lastModified` 取 `SITE_CONTENT_UPDATED`（全站内容审阅日期），页面在 `PAGE_SEO` 声明 `updated` 时覆盖；**禁止用构建时间**。隐私页「最后更新」继续使用 `SITE_UPDATED`，两者语义不同不得混用。
+- **可见性与结构化数据一致**：所有可索引页（除首页）必须输出可见面包屑（`components/seo/Breadcrumbs.tsx`，`aria-label="面包屑导航"`）并同步 `BreadcrumbList`，其 `@id` 为 `{url}#breadcrumb`；页面级 `WebPage` / `CollectionPage`（`PageSchema`）引用同一 `@id`，集合页附 `ItemList`。
+- **社交图**：静态 PNG（`public/og-default.png`，1200×630），禁用 SVG 与运行时图像生成。站点验证令牌仅由 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` 注入（另 `NEXT_PUBLIC_GA_ID` 为统计 ID；`NEXT_PUBLIC_BUILD_ID` 由构建注入）。
+- **结构化数据**：根布局 WebApplication + WebSite + Organization 以 `@id` 互链；首页 FAQPage 与 WebPage、科普 Article + WebPage、栏目页 CollectionPage。**FAQPage 必须由服务端组件输出**（`components/seo/FaqSchema.tsx`），不得依赖客户端渲染，否则不执行 JS 的抓取器读不到。`components/seo/JsonLd.tsx` 的 `safeJson()` 必须转义 `< > &` 与 U+2028/U+2029。
+- **GEO 资产**：`/llms.txt` 主索引、`/llms-full.txt` 全文索引，均 `force-static`、`text/plain; charset=utf-8`，在 `<head>` 与根 `other` 声明；`SITE_FACTS` 为关键事实唯一来源；首页「关于本站的关键事实」与 `llms.txt` 同源，保证 AI 摘引口径一致。
+- **AI 抓取与边界**：`robots.ts` 显式放行 GPTBot / OAI-SearchBot / CCBot / ClaudeBot / Claude-Web / PerplexityBot / Google-Extended / Applebot-Extended，私有路径 disallow；无语言化 URL 故不输出 hreflang。
+- **门禁**：`lib/seo.test.ts`（URL 集合、llms、robots、safeJson）与 `lib/seo-pages.test.ts`（唯一性、长度、面包屑）为单测；`npm run check:seo` 对 `next start` 起的站点逐页实测 SSR HTML（title 唯一、description 长度、canonical、唯一 H1、JSON-LD 类型与可解析、可见面包屑、私有页 noindex），结果写入 `reports/seo-check.json`。
+- **逐页关键词矩阵与优化前后对比**见 `docs/SEO-GEO.md`。
 
 ## 9. 实现状态与待办
-- **已完成**：见 §0.3 分类清单与 `CHANGELOG.md`（v1.0 → v1.18.1 逐版本记录）；历史里程碑细节以 CHANGELOG 为准，本节不重复枚举。
-- **待办**：见 `docs/tasks.md`（唯一来源，截至 2026-11-29 仅 O-10 / O-11 保留开放；O-01 ~ O-09 与 V-01 ~ V-07 已完成归档）；历史收口见 `docs/tasks-done.md`。
+- **已完成**：见 §0.3 分类清单与 `CHANGELOG.md`（v1.0 → v1.19.0 逐版本记录）；历史里程碑细节以 CHANGELOG 为准，本节不重复枚举。
+- **待办**：见 `docs/tasks.md`（唯一来源，截至 2026-12-10 仅 O-10 / O-11 保留开放；O-01 ~ O-09 与 V-01 ~ V-07 已完成归档）；历史收口见 `docs/tasks-done.md`。
 - **当前限制（非待办但需知悉）**：判读未分型（§6.4）、组件测试未落地、E2E 本地连续三次通过且 CI 三次由外部触发验证、内容型文案三语齐全、无服务端 API / 账号 / 云同步、本地 `next build` 可能受 IDE 安全删除护栏拦截（CI 不受影响）。
 
 ---
-*本文档为 ChromaCheck 权威规范总纲 v1.18.1。分册应据本规范修订；冲突时以本规范为准。*
+*本文档为 ChromaCheck 权威规范总纲 v1.19.0。分册应据本规范修订；冲突时以本规范为准。*

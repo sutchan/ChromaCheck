@@ -1,8 +1,8 @@
-// app/llms-full.txt/route.ts — GEO：面向生成式引擎的全文索引（llms.txt 的 ## Optional 扩展）
-// chromacheck v1.17.0
+// app/llms-full.txt/route.ts — GEO：面向生成式引擎的站点全文（llms-full.txt 约定）
+// chromacheck v1.19.0
 import { ARTICLES } from '@/lib/learn-data';
 import { SEO_ROUTES, SITE_FACTS } from '@/lib/seo-routes';
-import { SITE_URL, SITE_UPDATED } from '@/lib/site';
+import { SITE_CONTENT_UPDATED, SITE_UPDATED, SITE_URL } from '@/lib/site';
 import { ZH_FAQ } from '@/lib/i18n/zh-faq';
 import { getPrivacyDoc } from '@/lib/privacy-data';
 
@@ -26,7 +26,7 @@ export function GET() {
   md.push('# 色辨 ChromaCheck — 全文索引（llms-full.txt）');
   md.push('');
   md.push(`> 本站为在线色觉筛查工具，站点 ${SITE_URL}。本文件提供可供生成式引擎直接引用的简体中文全文，主索引见 /llms.txt。`);
-  md.push(`> 最后更新：${SITE_UPDATED}。界面默认简体中文，另支持繁体中文与英语；本文件与 SSR 结构化数据一致，恒为简体（SPEC §8.5）。`);
+  md.push(`> 最后更新：${SITE_CONTENT_UPDATED}。界面默认简体中文，另支持繁体中文与英语；本文件与 SSR 结构化数据一致，恒为简体（SPEC §8.5）。`);
   md.push('');
 
   md.push('## 关键事实');

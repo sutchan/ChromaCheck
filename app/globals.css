@@ -585,3 +585,41 @@
     background: #fff;
   }
 }
+
+/* 面包屑导航（SEO：可见导航与 BreadcrumbList 结构化数据一致） */
+.breadcrumbs {
+  font-size: 0.85rem;
+  color: var(--fg-mute);
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.breadcrumbs a {
+  color: var(--fg-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--d-1) var(--ease), border-color var(--d-1) var(--ease);
+}
+.breadcrumbs a:hover {
+  color: var(--brand);
+  border-bottom-color: currentColor;
+}
+.breadcrumbs [aria-current='page'] {
+  color: var(--fg);
+  font-weight: 600;
+}
+.breadcrumbs-sep {
+  color: var(--border-strong);
+}
+

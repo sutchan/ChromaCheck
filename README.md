@@ -21,7 +21,7 @@
 - **版本发布**：<https://github.com/sutchan/ChromaCheck/releases>
 - **Wiki**：<https://github.com/sutchan/ChromaCheck/wiki>
 
-> **当前版本 v1.18.1**（版本单一来源为仓库根目录 `VERSION`）。规范域名（canonical）为 <https://chroma.appti.cn>；`next.config.mjs` 为历史域名保留 308 重定向规则（实际跳转以 DNS 可解析为前提）。
+> **当前版本 v1.19.0**（版本单一来源为仓库根目录 `VERSION`）。规范域名（canonical）为 <https://chroma.appti.cn>；`next.config.mjs` 为历史域名保留 308 重定向规则（实际跳转以 DNS 可解析为前提）。
 
 ## 目录
 
@@ -139,7 +139,7 @@ Next.js 16（App Router）+ TypeScript 5 + Tailwind CSS 3（设计令牌 / CSS �
 | 语言 | TypeScript 5（strict） |
 | 样式 | Tailwind CSS 3 + 设计令牌 |
 | 图表 / 导出 | 内联 SVG / Canvas（PNG） + `window.print()`（PDF） |
-| 测试 | Vitest（17 文件 128 例）+ Playwright（E2E） |
+| 测试 | Vitest（18 文件 140 例）+ Playwright（E2E） |
 | 部署 | Vercel / 任意 Node 托管 / Docker |
 
 架构说明见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)；数据结构与存储键见 [docs/DATA-SPEC.md](docs/DATA-SPEC.md)。
@@ -187,11 +187,11 @@ Next.js 16（App Router）+ TypeScript 5 + Tailwind CSS 3（设计令牌 / CSS �
 | 官网 | <https://chroma.appti.cn> |
 | 源码仓库 | <https://github.com/sutchan/ChromaCheck> |
 | 许可证 | MIT（见 [LICENSE](LICENSE)） |
-| 当前版本 | v1.18.1（权威来源：`VERSION`） |
+| 当前版本 | v1.19.0（权威来源：`VERSION`） |
 | 技术栈 | Next.js 16 / React 19 / TypeScript 5 / Tailwind CSS 3 |
 | 支持语言 | 简体中文、繁體中文、English |
 | 数据存储 | 浏览器 `localStorage`，不上传检测数据 |
-| 测试基线 | Vitest 17 文件 128 例；Playwright E2E 2 例；覆盖率 ≥ 80% |
+| 测试基线 | Vitest 18 文件 140 例；Playwright E2E 2 例；覆盖率 ≥ 80% |
 | 部署方式 | Vercel / Node 托管 / Docker |
 | 文档入口 | [docs/SPEC.md](docs/SPEC.md) |
 | 更新记录 | [CHANGELOG.md](CHANGELOG.md) |
@@ -216,6 +216,7 @@ Next.js 16（App Router）+ TypeScript 5 + Tailwind CSS 3（设计令牌 / CSS �
 | 隐私与合规 | [docs/PRIVACY.md](docs/PRIVACY.md) |
 | 路线图 / 优化建议 | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | GitHub 页面 SEO / GEO 方案 | [docs/GITHUB-SEO.md](docs/GITHUB-SEO.md) |
+| 站点 SEO / GEO 方案（逐页关键词矩阵与实测） | [docs/SEO-GEO.md](docs/SEO-GEO.md) |
 | 未完成任务（单一来源） | [docs/tasks.md](docs/tasks.md) · [docs/tasks-done.md](docs/tasks-done.md) |
 
 开发约定见 [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。

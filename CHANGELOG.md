@@ -1,7 +1,24 @@
 # 变更日志
 
 本文件记录 ChromaCheck 的版本变更，遵循 [Keep a Changelog](https://keepachangelog.com/) 规范。
-版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.18.1`）。
+版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.19.0`）。
+
+## [1.19.0] - 2026-12-10
+
+### 站点 SEO / GEO 重构（全站 18 个可索引页）
+
+- 新增 `lib/seo-pages.ts` 作为逐页 SEO 唯一数据源：12 个静态页 + 6 篇科普文章，每页配置唯一 title、唯一主关键词、4–5 个次关键词、50–160 字元描述、面包屑与结构化数据主类型；`lib/seo-routes.ts` 改为由其派生，`sitemap` / `llms.txt` / `llms-full.txt` 自动继承。
+- 新增 `lib/page-metadata.ts` 的 `pageMetadata(path)`：canonical、Open Graph、Twitter、keywords、robots 一次生成，页面不再手写 metadata；文章页以 `type: 'article'` 输出。
+- 新增 `components/seo/PageSchema.tsx`：每页输出 `WebPage` / `CollectionPage`（`@id={url}#webpage`、`about` 主关键词、引用 `#breadcrumb`），`/test` 与 `/learn` 附 `ItemList`。
+- 重写 `components/seo/Breadcrumbs.tsx`：由「仅 JSON-LD」改为**可见面包屑 + BreadcrumbList**，17 个页面全部输出语义化 `nav > ol > li`、`aria-current`，`@id` 与页面 schema 对齐；`app/globals.css` 新增 `.breadcrumbs` 样式。
+- 新增 `components/seo/FaqSchema.tsx`：首页 FAQPage 改为**服务端渲染**，修复此前由客户端组件生成、不执行 JS 的抓取器读不到的问题；`components/home/HomeFaq.tsx` 移除客户端 JSON-LD 与 `translate` 依赖。
+- 新增 `components/seo/PageBreadcrumbs.tsx`，为检测运行器类页面提供统一面包屑容器。
+- 标题改写为检索意图导向并去重（如「3 分钟快速色盲测试（石原氏 10 题）」「石原氏色盲图标准版 38 题检测」「D-15 色相排列测试（Farnsworth 简化版）」「儿童色盲测试（5–10 岁图形版）」）；补齐 4 个模式页缺失的 keywords。
+- `lib/site.ts` 拆分 `SITE_CONTENT_UPDATED`（全站内容审阅日期，用于 sitemap / llms / Article `dateModified`）与 `SITE_UPDATED`（隐私政策最后更新），修正两者语义混用；`app/sitemap.ts` 支持页面级 `updated` 覆盖。
+- 新增 `scripts/check-seo.mjs` 与 `npm run check:seo`：对 `next start` 起的站点逐页实测 SSR HTML，校验 title 唯一与长度、description 长度、canonical、唯一 H1、JSON-LD 类型与可解析性、可见面包屑、私有页 noindex，并校验 robots 的 AI 抓取器声明与 llms 资产；结果写入 `reports/seo-check.json`。
+- 新增 `lib/seo-pages.test.ts`（12 例）：路径 / 标题 / 主关键词唯一性、描述长度、关键词数量、文章覆盖、schema 类型、面包屑派生；`lib/seo.test.ts` 同步 `SITE_CONTENT_UPDATED` 与 sitemap 覆盖逻辑。
+- 新增 `docs/SEO-GEO.md`：逐页关键词矩阵、URL 与 H1–H6、内链、抓取配置、结构化数据清单、GEO 可引用结构、性能与可访问性、优化前后对比与复现方式；`docs/SPEC.md` §8.7 重写为两级数据源规范，文档清单 17 → 18 份。
+- 验证：`type-check`、`lint`、`build`（18 页预渲染）通过；`npm test` 18 文件 140 例全绿；`npm run check:seo` 18 个可索引页 + 3 个私有页全部通过；`check:docs` 通过。
 
 ## [1.18.1] - 2026-12-07
 

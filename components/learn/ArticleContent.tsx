@@ -1,5 +1,5 @@
 // components/learn/ArticleContent.tsx — 科普详情正文（客户端，双语）
-// chromacheck v1.9.0
+// chromacheck v1.19.0
 'use client';
 
 import React from 'react';
@@ -9,7 +9,7 @@ import { Icon } from '@/components/common/Icon';
 import { useLang } from '@/components/layout/LangProvider';
 import { localizeArticle, localizeSection } from './learn-locale';
 
-export function ArticleContent({ article }: { article: Article }) {
+export function ArticleContent({ article, topSlot }: { article: Article; topSlot?: React.ReactNode }) {
   const { t, lang } = useLang();
   const cur = localizeArticle(article, lang);
 
@@ -18,7 +18,12 @@ export function ArticleContent({ article }: { article: Article }) {
   const next = localizeArticle(nextRaw, lang);
 
   return (
-    <article id="learn-article-page" className="wrap stack" style={{ paddingBlock: 'var(--s-7)', gap: 'var(--s-4)', maxWidth: 760 }}>
+    <article
+      id="learn-article-page"
+      className="wrap stack"
+      style={{ paddingBlock: topSlot ? 'var(--s-3) var(--s-7)' : 'var(--s-7)', gap: 'var(--s-4)', maxWidth: 760 }}
+    >
+      {topSlot}
       <Link href="/learn" className="muted row" style={{ gap: 6, fontSize: '0.88rem', width: 'fit-content' }}>
         <Icon name="arrowRight" size={16} style={{ transform: 'rotate(180deg)' }} /> {t('learn.back')}
       </Link>

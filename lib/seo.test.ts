@@ -1,5 +1,5 @@
 // lib/seo.test.ts — SEO / GEO 资产回归测试（路由单一数据源、llms.txt、robots、JSON-LD 转义）
-// chromacheck v1.17.0
+// chromacheck v1.19.0
 import { describe, it, expect } from 'vitest';
 import sitemap from '../app/sitemap';
 import robots from '../app/robots';
@@ -12,7 +12,7 @@ import { ZH_FAQ } from './i18n/zh-faq';
 import { ZH_CORE } from './i18n/zh-core';
 import { TW_CORE } from './i18n/tw-core';
 import { EN_CORE } from './i18n/en-core';
-import { SITE_UPDATED, SITE_URL } from './site';
+import { SITE_CONTENT_UPDATED, SITE_URL } from './site';
 
 describe('SEO 路由单一数据源', () => {
   it('路径唯一、以 / 开头，且不含私有页面', () => {
@@ -33,9 +33,14 @@ describe('SEO 路由单一数据源', () => {
 
   it('sitemap 的 lastModified 为内容审阅日期，而非构建时间', () => {
     for (const entry of sitemap()) {
-      expect(entry.lastModified).toEqual(SEO_LAST_MODIFIED);
-      expect(new Date(entry.lastModified as string | Date).toISOString().slice(0, 10)).toBe(SITE_UPDATED);
+      const route = SEO_ROUTES.find((r) => `${SITE_URL}${r.path}` === entry.url);
+      const expected = route?.updated ? new Date(`${route.updated}T00:00:00Z`) : SEO_LAST_MODIFIED;
+      expect(entry.lastModified).toEqual(expected);
+      expect(new Date(entry.lastModified as string | Date).toISOString().slice(0, 10)).toMatch(
+        /^\d{4}-\d{2}-\d{2}$/,
+      );
     }
+    expect(new Date(SEO_LAST_MODIFIED).toISOString().slice(0, 10)).toBe(SITE_CONTENT_UPDATED);
   });
 });
 
@@ -46,7 +51,7 @@ describe('GEO 索引（llms.txt / llms-full.txt）', () => {
     expect(text).toContain('/llms-full.txt');
     expect(text).toContain('/sitemap.xml');
     expect(text).toContain('/robots.txt');
-    expect(text).toContain(SITE_UPDATED);
+    expect(text).toContain(SITE_CONTENT_UPDATED);
     expect(text).toContain('## Optional');
     for (const fact of SITE_FACTS) expect(text).toContain(fact);
   });
@@ -71,7 +76,7 @@ describe('GEO 索引（llms.txt / llms-full.txt）', () => {
       expect(text).toContain(a.body[0].p.replace(/\*\*/g, ''));
     }
     expect(text).toContain('医学免责声明');
-    expect(text).toContain(SITE_UPDATED);
+    expect(text).toContain(SITE_CONTENT_UPDATED);
   });
 
   it('两个索引端点均为 UTF-8 纯文本', async () => {

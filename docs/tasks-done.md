@@ -1,7 +1,7 @@
 # 已完成任务归档
 
 > 来源：`./tasks.md`。已完成的条目从任务清单移入本文档，保留目标与实现摘要以便回溯。
-> **最后更新：2026-11-30（任务治理复核：无迁移动作）**（当前版本 **v1.18.1**）：归档范围覆盖 T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、v1.15.0 起见 §七、2026-11-27 两轮任务（§八 / §九）、2026-11-29 复核（§十一）、2026-11-30 提交与 CI 复核（§十二）及 2026-11-30 v1.18.0 代码审查加固（§十三）。2026-11-30 任务治理轮逐条核对 `tasks.md` 无已完成条目，**无新增归档**。未完成任务见 `./tasks.md`（当前任务清单）。
+> **最后更新：2026-12-10（全站 SEO / GEO 优化轮）**（当前版本 **v1.19.0**）：归档范围覆盖 T1–T6、C1–C9、R1/R2、审查遗留项 R3–R7（v1.11.1–v1.12.0）、R8 全量收口（§六）、v1.15.0 起见 §七、2026-11-27 两轮任务（§八 / §九）、2026-11-29 复核（§十一）、2026-11-30 提交与 CI 复核（§十二）、2026-11-30 v1.18.0 代码审查加固（§十三）、2026-12-07 v1.18.1 GitHub 页面 SEO / GEO（§十四）与 2026-12-10 v1.19.0 站点 SEO / GEO 重构（§十五）。未完成任务见 `./tasks.md`（当前仅 O-10 / O-11 两项 P3 阻塞远景）。
 
 ---
 
@@ -393,3 +393,44 @@
 - 推送后 `check:github-seo` 复跑 **16/16 通过**；`check:docs` 17 文件 / 106 链接 / 14 版本展示位通过；`lint`、`type-check` 通过。
 - 本地访问 `github.com` HTML 需系统代理；脚本已支持 `GITHUB_TOKEN` 提高 API 限额，未设置时仍可匿名运行（可能遇到 403 限流）。
 
+
+
+---
+
+## 十五、2026-12-10 v1.19.0 全站 SEO / GEO 优化
+
+> 本轮任务来自 `tasks.md` S-01 ~ S-07，全部完成后整体归档；`tasks.md` 仅保留 O-10 / O-11 两项 P3 阻塞远景。
+
+| 编号 | 任务 | 实现 | 验收 |
+|------|------|------|------|
+| S-01 | 逐页 SEO 数据源与唯一性 | 新增 `lib/seo-pages.ts`（装配层）、`lib/seo-pages-static.ts`（12 静态页）、`lib/seo-pages-articles.ts`（6 文章）；`lib/seo-routes.ts` 改为派生 | `lib/seo-pages.test.ts` 12 例通过；18 页 title/主关键词全局唯一 |
+| S-02 | 页面 metadata 统一生成 | 新增 `lib/page-metadata.ts` 的 `pageMetadata(path)`；12 个页面文件改为调用，删除手写 canonical/OG | `check:seo` 18/18 canonical 与规范域名一致 |
+| S-03 | 可见面包屑 + BreadcrumbList | 重写 `components/seo/Breadcrumbs.tsx`（`nav > ol > li`、`aria-current`、`@id`）、新增 `PageBreadcrumbs.tsx`、`app/globals.css` 加 `.breadcrumbs` | 17 个非首页页面 SSR HTML 均含 `aria-label="面包屑导航"` 与 `BreadcrumbList` |
+| S-04 | 页面级与 FAQ 结构化数据 | 新增 `PageSchema.tsx`（WebPage/CollectionPage + `/test`、`/learn` 的 ItemList）、`FaqSchema.tsx`（服务端 FAQPage）；`HomeFaq.tsx` 移除客户端 JSON-LD | 首页 SSR 含 `FAQPage`；18 页均含 `WebPage`/`CollectionPage` |
+| S-05 | 时间语义与 sitemap 覆盖 | `lib/site.ts` 拆出 `SITE_CONTENT_UPDATED`；`sitemap.ts` 支持页面级 `updated`；`llms*.txt` 与 `Article.dateModified` 改用新常量 | `lib/seo.test.ts` 10 例通过 |
+| S-06 | 实测门禁与方案文档 | 新增 `scripts/check-seo.mjs` + `npm run check:seo`；新增 `docs/SEO-GEO.md`（关键词矩阵、结构化数据清单、GEO 策略、性能/可访问性、前后对比与复现） | 实跑通过：18 可索引页 + 3 私有页；`reports/seo-check.json` 留档 |
+| S-07 | 版本、文档与文件拆分 | bump 1.19.0（VERSION / package.json / package-lock.json / CITATION.cff / README）；`SPEC.md` §8.7 重写、文档清单 17→18；`lib/seo-pages.ts` 由 278 行拆为 71/175/45 三文件 | `type-check`、`lint`、`build`、`test`、`check:docs` 通过 |
+
+### 15.1 优化前基线（实测盘点）
+
+- 16 个路由（`app/**/page.tsx`），其中可索引 18 个 URL：12 静态页 + 6 篇文章；私有页 4 个。
+- `/test/advanced`、`/test/ishihara/[mode]`、`/test/path-tracking/[mode]`、`/test/hue-arrangement/[mode]` **缺 keywords**；各页 metadata 手写、OG/canonical 口径不一。
+- `components/seo/Breadcrumbs.tsx` **只输出 JSON-LD、无可见导航**，且仅 `/test`、`/guide`、`/learn`、`/privacy` 4 页使用 —— 违反「结构化数据必须对应用户可见内容」。
+- 首页 `FAQPage` 由 `'use client'` 的 `HomeFaq` 的 `useMemo` 渲染，**不执行 JS 的抓取器读不到**。
+- `sitemap` 的 `lastModified` 与隐私页「最后更新」共用 `SITE_UPDATED`（2026-10-15），语义混用。
+- 无全站 SEO 实测脚本，只有 `lib/seo.test.ts` 的资产级断言。
+
+### 15.2 优化后结果（2026-12-10 实测）
+
+- `npm run check:seo`：**18 个可索引页 + 3 个私有页全部通过** —— 每页 title 唯一（30–44 字含品牌后缀）、description 53–100 字、canonical 与 `https://chroma.appti.cn` 一致、H1 恰好 1 个、JSON-LD 可解析且含 `WebPage`/`CollectionPage`、非首页页面含可见面包屑与 `BreadcrumbList`、私有页 noindex。
+- 结构化数据类型分布：首页 `WebApplication + WebSite + Organization + WebPage + FAQPage`；`/test`、`/learn` 为 `CollectionPage`（含 `ItemList`）；其余工具页 `WebPage`；6 篇文章 `WebPage + Article`。
+- `npm test`：**18 文件 140 例全通过**（新增 `lib/seo-pages.test.ts` 12 例；`lib/seo.test.ts` 同步日期语义）。
+- `npm run build`：成功，18 个可索引页静态预渲染；`type-check`、`lint` 通过。
+- `lib/seo-pages.ts` 拆分后 71 行，配套 `seo-pages-static.ts` 175 行、`seo-pages-articles.ts` 45 行，全库源文件重新满足 ≤200 行约束。
+
+### 15.3 未在本机验证的项（后续在 CI / 线上补测）
+
+- Lighthouse / Core Web Vitals 跑分（本机无稳定跑分环境）；建议 CI 增 `lhci` 对 `/`、`/test`、`/learn` 设阈值。
+- 移动端真机矩阵（375 / 414 宽度）截图回归。
+- Google Rich Results Test、Search Console 覆盖率与索引量（需线上域名与验证令牌）。
+- `/result/[id]` 私有页的 noindex 由 layout 级约束覆盖，`check:seo` 未逐页抓取（需真实结果 ID）。

@@ -1,7 +1,7 @@
 // app/llms.txt/route.ts — GEO：面向生成式引擎的站点索引（llms.txt 约定）
-// chromacheck v1.17.0
+// chromacheck v1.19.0
 import { SEO_ROUTES, SITE_FACTS } from '@/lib/seo-routes';
-import { SITE_URL, SITE_UPDATED } from '@/lib/site';
+import { SITE_URL, SITE_CONTENT_UPDATED } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
@@ -13,7 +13,7 @@ export function GET() {
   md.push(
     '> 在线色觉筛查 Web 应用，基于石原氏（Ishihara）等亮度检测原理。标准版为 38 张消失型数字图，快速版取 10 题；另提供路径追踪、色相排列（D15 简化版）、进阶联合判读、信号灯辨识与儿童图形模式。结果仅供参考，不能替代专业眼科诊断。',
   );
-  md.push(`> 最后更新：${SITE_UPDATED} · 站点：${SITE_URL} · 全文索引：${SITE_URL}/llms-full.txt`);
+  md.push(`> 最后更新：${SITE_CONTENT_UPDATED} · 站点：${SITE_URL} · 全文索引：${SITE_URL}/llms-full.txt`);
   md.push('');
 
   for (const group of ['主要页面', '检测模式', '科普文章'] as const) {
