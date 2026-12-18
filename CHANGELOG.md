@@ -9,6 +9,7 @@
 
 - 新增根目录 `PROMPT.md`「项目接力执行指令」：按 ChromaCheck 实际约定改写，明确 `docs/tasks.md` 唯一任务来源、`docs/tasks-done.md` 归档语义、无 `docs/STATE.md` 时的进度还原路径（§4 变更记录 + `CHANGELOG.md` + `git log`），验收命令与 `.github/workflows/ci.yml` 对齐。
 - 随文档改动 bump 最小版本至 1.19.1，同步 `VERSION`、`package.json`、`package-lock.json`、`README.md` 展示位、`docs/tasks.md` 文档版本头与 13 份 docs 分册版本展示位，使 `npm run check:docs` 保持通过。
+- 验证：`check:docs`（18 文件 / 107 链接 / 14 版本展示位）、`check:openapi`（2 路径）、`lint`、`type-check`、`npm test`（18 文件 140 例）通过；`build` / `e2e` / `check:seo` 本轮未复跑（文档变更，CI 承接）。
 
 ## [1.19.0] - 2026-12-10
 

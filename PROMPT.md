@@ -64,6 +64,8 @@ npx playwright install --with-deps chromium   # 首次运行需要
 npm run e2e
 ```
 
+本机坑：`npm test` 若报 `EPERM ... codebuddy-cn/client-tmp`（沙箱阻止写工作区外临时目录，会导致个别测试文件未执行），把 `TEMP` / `TMP` / `TMPDIR` 指向仓库 `.tmp/` 后重跑即可，非代码缺陷。
+
 按需验收（涉及对应改动时才跑）：
 
 ```bash
