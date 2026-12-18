@@ -6,7 +6,7 @@
  * - 默认使用仓库内置 ID；部署时可用 `NEXT_PUBLIC_GA_ID` 覆盖。
  * - 将该环境变量置为空字符串（''）即可全局停用心智统计，无需改代码。
  */
-const DEFAULT_MEASUREMENT_ID = 'G-0F9QWS1PDX';
+const DEFAULT_MEASUREMENT_ID = 'G-GBQCVPDDH5';
 
 /**
  * 仅在生产环境加载统计脚本，避免本地开发数据污染线上报表。
