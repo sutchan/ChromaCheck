@@ -21,7 +21,7 @@
 - **版本发布**：<https://github.com/sutchan/ChromaCheck/releases>
 - **Wiki**：<https://github.com/sutchan/ChromaCheck/wiki>
 
-> **当前版本 v1.19.0**（版本单一来源为仓库根目录 `VERSION`）。规范域名（canonical）为 <https://chroma.appti.cn>；`next.config.mjs` 为历史域名保留 308 重定向规则（实际跳转以 DNS 可解析为前提）。
+> **当前版本 v1.19.1**（版本单一来源为仓库根目录 `VERSION`）。规范域名（canonical）为 <https://chroma.appti.cn>；`next.config.mjs` 为历史域名保留 308 重定向规则（实际跳转以 DNS 可解析为前提）。
 
 ## 目录
 
@@ -187,7 +187,7 @@ Next.js 16（App Router）+ TypeScript 5 + Tailwind CSS 3（设计令牌 / CSS �
 | 官网 | <https://chroma.appti.cn> |
 | 源码仓库 | <https://github.com/sutchan/ChromaCheck> |
 | 许可证 | MIT（见 [LICENSE](LICENSE)） |
-| 当前版本 | v1.19.0（权威来源：`VERSION`） |
+| 当前版本 | v1.19.1（权威来源：`VERSION`） |
 | 技术栈 | Next.js 16 / React 19 / TypeScript 5 / Tailwind CSS 3 |
 | 支持语言 | 简体中文、繁體中文、English |
 | 数据存储 | 浏览器 `localStorage`，不上传检测数据 |

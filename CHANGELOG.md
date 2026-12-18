@@ -1,7 +1,14 @@
 # 变更日志
 
 本文件记录 ChromaCheck 的版本变更，遵循 [Keep a Changelog](https://keepachangelog.com/) 规范。
-版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.19.0`）。
+版本号的单一来源为仓库根目录 `VERSION` 文件、`package.json` 与 `package-lock.json` 的 `version` 字段（当前 `1.19.1`）。
+
+## [1.19.1] - 2026-12-18
+
+### 文档
+
+- 新增根目录 `PROMPT.md`「项目接力执行指令」：按 ChromaCheck 实际约定改写，明确 `docs/tasks.md` 唯一任务来源、`docs/tasks-done.md` 归档语义、无 `docs/STATE.md` 时的进度还原路径（§4 变更记录 + `CHANGELOG.md` + `git log`），验收命令与 `.github/workflows/ci.yml` 对齐。
+- 随文档改动 bump 最小版本至 1.19.1，同步 `VERSION`、`package.json`、`package-lock.json`、`README.md` 展示位、`docs/tasks.md` 文档版本头与 13 份 docs 分册版本展示位，使 `npm run check:docs` 保持通过。
 
 ## [1.19.0] - 2026-12-10
 
